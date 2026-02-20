@@ -9,28 +9,29 @@ See: .planning/PROJECT.md (updated 2026-02-20)
 
 ## Current Position
 
-Phase: 1 of 5 (Shared Library) — COMPLETE
-Plan: 4 of 4 in phase 1 (all complete)
-Status: Phase 1 complete — ready for Phase 2
-Last activity: 2026-02-20 — Completed 01-04-PLAN.md (SocketEngine.fs — Socket Mode engine)
+Phase: 2 of 5 (Echo Bot)
+Plan: 1 of 2 in phase 2
+Status: In progress
+Last activity: 2026-02-20 — Completed 02-01-PLAN.md (Bot.Hama Program.fs — echo handler)
 
-Progress: [████░░░░░░] 25% (4/16 plans complete — 4+2+2+4+4=16 total)
+Progress: [█████░░░░░] 31% (5/16 plans complete — 4+2+2+4+4=16 total)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: 1.5 min
-- Total execution time: 7 min
+- Total plans completed: 5
+- Average duration: 1.4 min
+- Total execution time: 8 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. Shared Library | 4/4 DONE | 7 min | 1.75 min |
+| 2. Echo Bot | 1/2 | 1 min | 1 min |
 
 **Recent Trend:**
-- Last 5 plans: 2 min, 1 min, 1 min, 3 min
+- Last 5 plans: 2 min, 1 min, 1 min, 3 min, 1 min
 - Trend: fast
 
 *Updated after each plan completion*
@@ -54,6 +55,8 @@ Recent decisions affecting current work:
 - [01-03]: `thread_ts` field omitted entirely from JSON when None (not sent as null) — two separate anonymous records used
 - [01-04]: While loop inside task {} for receive loop — recursive task {} does not tail-call-optimize, causes stack overflow
 - [01-04]: ACK sent BEFORE handler — handler may be long-running (Claude CLI); Slack retries if ACK not received within 3s
+- [02-01]: echoHandler uses partial application (http, config bound at startup) — same pattern to follow in Bot.Claude and Bot.Third
+- [02-01]: OtherEvent matched explicitly (not wildcard) — establishes pattern for all bot handlers
 
 ### Pending Todos
 
@@ -79,6 +82,6 @@ Build: `dotnet build Bots.sln` — 0 warnings, 0 errors
 
 ## Session Continuity
 
-Last session: 2026-02-20T01:45:34Z
-Stopped at: Completed 01-04-PLAN.md — SocketEngine.fs, Phase 1 complete
+Last session: 2026-02-20T02:08:17Z
+Stopped at: Completed 02-01-PLAN.md — Bot.Hama Program.fs echo handler
 Resume file: None

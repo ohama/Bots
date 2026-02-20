@@ -49,7 +49,7 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Echo handler and Program.fs: wire Slack.Common to a handler that echoes the mention text back in-thread
+- [x] 02-01-PLAN.md — Echo handler and Program.fs: wire Slack.Common to a handler that echoes the mention text back in-thread
 - [ ] 02-02-PLAN.md — Echo bot Dockerfile: multi-stage Alpine build and smoke test
 
 ### Phase 3: Run Bot
@@ -110,7 +110,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Shared Library | 4/4 | Complete ✓ | 2026-02-20 |
-| 2. Echo Bot | 0/2 | Not started | - |
+| 2. Echo Bot | 1/2 | In progress | - |
 | 3. Run Bot | 0/2 | Not started | - |
 | 4. Claude Bot | 0/4 | Not started | - |
 | 5. Hardening | 0/4 | Not started | - |
