@@ -1,0 +1,34 @@
+name: bots
+
+services:
+  bot-hama:
+    build:
+      context: .
+      dockerfile: src/Bot.Hama/Dockerfile
+    restart: unless-stopped
+    stop_grace_period: 15s
+    env_file: .env.hama
+
+  bot-third:
+    build:
+      context: .
+      dockerfile: src/Bot.Third/Dockerfile
+    restart: unless-stopped
+    stop_grace_period: 15s
+    env_file: .env.third
+
+  bot-claude:
+    build:
+      context: .
+      dockerfile: src/Bot.Claude/Dockerfile
+    restart: unless-stopped
+    stop_grace_period: 15s
+    env_file: .env.claude
+    volumes:
+      - type: bind
+        source: /Users/ohama/.local/bin/claude
+        target: /usr/local/bin/claude
+        read_only: true
+      - type: bind
+        source: /Users/ohama/.claude
+        target: /root/.claude

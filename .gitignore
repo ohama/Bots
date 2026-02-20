@@ -1,0 +1,12 @@
+# Credential files — never commit these
+.env.hama
+.env.third
+.env.claude
+
+# .NET build outputs
+bin/
+obj/
+publish/
+
+# macOS
+.DS_Store
