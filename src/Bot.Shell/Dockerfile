@@ -4,15 +4,15 @@ WORKDIR /src
 # Copy project files first — Docker caches NuGet restore separately from source changes
 COPY Bots.sln .
 COPY src/Slack.Common/Slack.Common.fsproj src/Slack.Common/
-COPY src/Bot.Hama/Bot.Hama.fsproj src/Bot.Hama/
-RUN dotnet restore src/Bot.Hama/Bot.Hama.fsproj
+COPY src/Bot.Shell/Bot.Shell.fsproj src/Bot.Shell/
+RUN dotnet restore src/Bot.Shell/Bot.Shell.fsproj
 
 # Copy source and publish framework-dependent release
 COPY src/Slack.Common/ src/Slack.Common/
-COPY src/Bot.Hama/ src/Bot.Hama/
-RUN dotnet publish src/Bot.Hama/Bot.Hama.fsproj -c Release -o /app
+COPY src/Bot.Shell/ src/Bot.Shell/
+RUN dotnet publish src/Bot.Shell/Bot.Shell.fsproj -c Release -o /app
 
 FROM mcr.microsoft.com/dotnet/runtime:10.0-alpine AS runtime
 WORKDIR /app
 COPY --from=build /app .
-ENTRYPOINT ["dotnet", "Bot.Hama.dll"]
+ENTRYPOINT ["dotnet", "Bot.Shell.dll"]

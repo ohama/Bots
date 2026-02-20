@@ -7,7 +7,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72
 EndProject
 Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "Slack.Common", "src\Slack.Common\Slack.Common.fsproj", "{32E3F17B-0FB1-4949-88D0-65AF82074B56}"
 EndProject
-Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "Bot.Hama", "src\Bot.Hama\Bot.Hama.fsproj", "{2A0427F7-8B0C-426F-A1E2-BF38B0E272CC}"
+Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "Bot.Shell", "src\Bot.Shell\Bot.Shell.fsproj", "{2A0427F7-8B0C-426F-A1E2-BF38B0E272CC}"
 EndProject
 Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "Bot.Claude", "src\Bot.Claude\Bot.Claude.fsproj", "{47C47ECA-D8AE-4A5A-91DA-B04B061C9440}"
 EndProject

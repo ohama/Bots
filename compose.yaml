@@ -1,13 +1,13 @@
 name: bots
 
 services:
-  bot-hama:
+  bot-shell:
     build:
       context: .
-      dockerfile: src/Bot.Hama/Dockerfile
+      dockerfile: src/Bot.Shell/Dockerfile
     restart: unless-stopped
     stop_grace_period: 15s
-    env_file: .env.hama
+    env_file: .env.shell
 
   bot-echo:
     build:

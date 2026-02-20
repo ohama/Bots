@@ -1,4 +1,4 @@
-module Bot.Hama.Program
+module Bot.Shell.Program
 
 open System
 open System.Diagnostics
@@ -13,53 +13,42 @@ open Slack.Common
 let private stripMention (text: string) : string =
     Regex.Replace(text, @"<@[^>]+>\s*", "").Trim()
 
-/// Whitelist: maps command keyword to executable name
-let private allowed: Map<string, string> = Map.ofList [
-    "pwd",    "pwd"
-    "ls",     "ls"
-    "uptime", "uptime"
-    "whoami", "whoami"
-]
-
 /// Truncate string to limit characters (F# slice end is inclusive)
 let private truncate (limit: int) (s: string) : string =
     if s.Length > limit then s.[..limit-1] else s
 
-/// Execute a whitelisted command and return its stdout.
+/// Execute a shell command via /bin/sh and return stdout + stderr.
 /// ReadToEndAsync() MUST come before WaitForExitAsync() — see deadlock pitfall in RESEARCH.md.
-let private executeCommand (cmd: string) : Task<string> =
+let private executeShell (cmd: string) : Task<string> =
     task {
-        let psi = ProcessStartInfo(cmd)
+        let psi = ProcessStartInfo("/bin/sh", $"-c \"{cmd}\"")
         psi.RedirectStandardOutput <- true
+        psi.RedirectStandardError <- true
         psi.UseShellExecute <- false
         use p = Process.Start(psi)
-        let! output = p.StandardOutput.ReadToEndAsync()
+        let! stdout = p.StandardOutput.ReadToEndAsync()
+        let! stderr = p.StandardError.ReadToEndAsync()
         do! p.WaitForExitAsync()
+        let output = if String.IsNullOrEmpty stderr then stdout else stdout + stderr
         return output
     }
 
-/// Dispatch cleaned text to usage/rejection/execution branches.
-/// Returns Task<string> from all branches — resolves task {} CE branch type constraint.
+/// Dispatch mention text to shell execution.
 let private dispatchCommand (cleaned: string) : Task<string> =
     task {
-        if not (cleaned.StartsWith("run ")) then
-            return "usage: @run-bot run <cmd>"
+        if String.IsNullOrWhiteSpace cleaned then
+            return "usage: @shell <shell command>"
         else
-            let cmd = cleaned.[4..].Trim()
-            match Map.tryFind cmd allowed with
-            | None ->
-                return sprintf "not allowed: %s" cmd
-            | Some execCmd ->
-                try
-                    let! output = executeCommand execCmd
-                    let truncated = truncate 3000 output
-                    return sprintf "```\n%s\n```" truncated
-                with ex ->
-                    return ex.Message
+            try
+                let! output = executeShell cleaned
+                let truncated = truncate 3000 output
+                return sprintf "```\n%s\n```" truncated
+            with ex ->
+                return ex.Message
     }
 
-/// Handle an events_api envelope: parse mention, dispatch, reply in thread.
-let private runHandler
+/// Handle an events_api envelope: execute shell command, reply in thread.
+let private shellHandler
     (http: HttpClient)
     (config: Config.SlackConfig)
     (envelope: Types.EventsApiEnvelope) : Task<unit> =
@@ -67,10 +56,16 @@ let private runHandler
         match Types.parseEvent envelope with
         | Types.SlackEvent.AppMention ev ->
             let cleaned = stripMention ev.text
+            printfn "[Bot.Shell] recv channel=%s user=%s cmd=%s" ev.channel ev.user cleaned
             let threadKey = ev.thread_ts |> Option.defaultWith (fun () -> ev.ts)
-            let! replyText = dispatchCommand cleaned
-            do! Api.postMessage http config.BotToken ev.channel replyText (Some threadKey)
-        | Types.SlackEvent.OtherEvent -> ()
+            let! replyText =
+                if cleaned = "/help" then
+                    task { return "*Shell Bot*\n셸 명령을 실행하고 결과를 반환합니다.\n\n`@shell <명령>` — 셸 명령 실행\n`@shell /help` — 이 도움말\n\n출력 최대 3000자." }
+                else
+                    dispatchCommand cleaned
+            printfn "[Bot.Shell] send channel=%s reply_len=%d" ev.channel replyText.Length
+            do! Api.postMessage http config.BotToken ev.channel replyText None
+        | Types.SlackEvent.Message _ | Types.SlackEvent.OtherEvent -> ()
     }
 
 [<EntryPoint>]
@@ -85,6 +80,6 @@ let main _ =
             fun ctx ->
                 ctx.Cancel <- true   // suppress OS default immediate kill
                 cts.Cancel())        // triggers CancellationToken → SocketEngine exits
-    printfn "[Bot.Hama] Starting run bot..."
-    SocketEngine.runAsync http config (runHandler http config) cts.Token |> _.Wait()
+    printfn "[Bot.Shell] Starting shell bot..."
+    SocketEngine.runAsync http config (shellHandler http config) cts.Token |> _.Wait()
     0
