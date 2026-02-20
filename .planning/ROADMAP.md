@@ -94,13 +94,11 @@ Plans:
   2. Sending SIGTERM to any running bot causes it to close the WebSocket with close code 1000 and exit cleanly (no error log, no abrupt disconnect)
   3. When Slack retries an event (retry_attempt > 0), the bot sends an ACK but does not execute the handler again — no duplicate command execution or duplicate Claude subprocess
   4. Connection, ACK, and error events appear in stdout as structured log lines (readable by `docker compose logs`) with enough context to diagnose connection issues
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 05-01: Retry deduplication — formalize retry_attempt check in Slack.Common receive loop
-- [ ] 05-02: Graceful shutdown — SIGTERM handler, WebSocket close code 1000, CancellationToken threading
-- [ ] 05-03: Docker Compose — docker-compose.yml for all three bots, env var documentation
-- [ ] 05-04: Structured logging — connection/ACK/error events to stdout
+- [ ] 05-01-PLAN.md — Graceful shutdown + structured logging: PosixSignalRegistration SIGTERM in all 3 bots, CloseAsync code 1000 in SocketEngine, structured event=xxx log format
+- [ ] 05-02-PLAN.md — Docker Compose: compose.yaml for all three bots, .env.*.example templates, .gitignore
 
 ## Progress
 
@@ -113,4 +111,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 2. Echo Bot | 2/2 | Complete ✓ | 2026-02-20 |
 | 3. Run Bot | 2/2 | Complete ✓ | 2026-02-20 |
 | 4. Claude Bot | 4/4 | Complete ✓ | 2026-02-20 |
-| 5. Hardening | 0/4 | Not started | - |
+| 5. Hardening | 0/2 | Not started | - |
