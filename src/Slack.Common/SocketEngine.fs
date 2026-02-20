@@ -59,6 +59,7 @@ let private sendAck (ws: ClientWebSocket) (envelopeId: string) (ct: Cancellation
     task {
         let ackJson = JsonSerializer.Serialize({| envelope_id = envelopeId |})
         do! sendUtf8 ws ackJson ct
+        printfn "[SocketEngine] event=ack_sent envelope_id=%s" envelopeId
     }
 
 // ---------------------------------------------------------------------------
@@ -90,7 +91,7 @@ let runAsync
         while not ct.IsCancellationRequested do
             // Step 1: Get a fresh WSS URL — never reuse across reconnects (URLs are temporary credentials)
             let! wssUrl = Api.openConnection http config.AppToken
-            printfn "[SocketEngine] Connecting to Slack Socket Mode..."
+            printfn "[SocketEngine] event=connecting"
 
             // Step 2: Connect WebSocket
             use ws = new ClientWebSocket()
@@ -100,7 +101,7 @@ let runAsync
             try
                 do! ws.ConnectAsync(Uri(wssUrl), ct)
             with ex ->
-                eprintfn "[SocketEngine] WebSocket connect failed: %s — retrying in 5s" ex.Message
+                eprintfn "[SocketEngine] event=connect_failed error=%s" ex.Message
                 do! Task.Delay(5000, ct)
 
             // Step 3: Receive loop — while loop inside task {}, NOT recursive task {}
@@ -120,12 +121,12 @@ let runAsync
                 match received with
                 | Error ex ->
                     // WebSocket error — log and exit inner loop to trigger reconnect
-                    eprintfn "[SocketEngine] WebSocket receive error: %s" ex.Message
+                    eprintfn "[SocketEngine] event=receive_error error=%s" ex.Message
                     connected <- false
 
                 | Ok None ->
                     // Server closed the connection — reconnect
-                    printfn "[SocketEngine] WebSocket closed by server — reconnecting..."
+                    printfn "[SocketEngine] event=server_close"
                     connected <- false
 
                 | Ok (Some json) ->
@@ -134,11 +135,11 @@ let runAsync
 
                         | Types.SlackEnvelope.Hello payload ->
                             // Step 4: Log hello — confirms Socket Mode handshake succeeded
-                            printfn "[SocketEngine] Connected (num_connections: %d)" payload.num_connections
+                            printfn "[SocketEngine] event=connected num_connections=%d" payload.num_connections
 
                         | Types.SlackEnvelope.Disconnect payload ->
                             // Step 6: Slack requests reconnect — exit inner loop, outer loop reconnects
-                            printfn "[SocketEngine] Disconnect received (reason: %s) — reconnecting..." payload.reason
+                            printfn "[SocketEngine] event=disconnect reason=%s" payload.reason
                             connected <- false
 
                         | Types.SlackEnvelope.EventsApi envelope ->
@@ -155,21 +156,32 @@ let runAsync
                                 |> Option.exists (fun n -> n > 0)
 
                             if isRetry then
-                                printfn "[SocketEngine] Suppressed retry event (envelope_id: %s)" envelope.envelope_id
+                                printfn "[SocketEngine] event=retry_suppressed envelope_id=%s" envelope.envelope_id
                             else
                                 // Step 5c: Dispatch to bot handler — runs after ACK
                                 try
                                     do! handler envelope
                                 with handlerEx ->
-                                    eprintfn "[SocketEngine] Handler exception for envelope %s: %s"
+                                    eprintfn "[SocketEngine] event=handler_error envelope_id=%s error=%s"
                                         envelope.envelope_id handlerEx.Message
 
                     with parseEx ->
-                        eprintfn "[SocketEngine] Failed to parse envelope: %s\nJSON: %s"
+                        eprintfn "[SocketEngine] event=parse_error error=%s json_prefix=%s"
                             parseEx.Message
                             (if json.Length > 200 then json.[..199] + "..." else json)
 
-            // Inner loop exited — brief pause before reconnect to avoid tight reconnect storm
+            // Inner loop exited — brief pause before reconnect, or close WebSocket on shutdown
             if not ct.IsCancellationRequested then
                 do! Task.Delay(1000, ct)
+            else
+                // Cancellation requested — close WebSocket with code 1000 before exiting
+                if ws.State = WebSocketState.Open || ws.State = WebSocketState.CloseReceived then
+                    try
+                        do! ws.CloseAsync(
+                                WebSocketCloseStatus.NormalClosure,
+                                "shutdown",
+                                CancellationToken.None)
+                        printfn "[SocketEngine] event=closed code=1000"
+                    with ex ->
+                        eprintfn "[SocketEngine] event=close_failed error=%s" ex.Message
     }
