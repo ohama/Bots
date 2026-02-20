@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-02-20)
 ## Current Position
 
 Phase: 4 of 5 (Claude Bot)
-Plan: 2 of 4 in phase 4 (In progress)
+Plan: 3 of 4 in phase 4 (In progress)
 Status: In progress
-Last activity: 2026-02-20 — Completed 04-02-PLAN.md (SessionState.fs — UUID5, ClaudeState, session guard)
+Last activity: 2026-02-20 — Completed 04-03-PLAN.md (Program.fs — claudeHandler, /cd, /pwd, Claude CLI, session guard)
 
-Progress: [█████████░] 63% (10/16 plans complete — 4+2+2+4+4=16 total)
+Progress: [██████████░] 69% (11/16 plans complete — 4+2+2+4+4=16 total)
 
 ## Performance Metrics
 
@@ -30,7 +30,7 @@ Progress: [█████████░] 63% (10/16 plans complete — 4+2+2+4
 | 1. Shared Library | 4/4 DONE | 7 min | 1.75 min |
 | 2. Echo Bot | 2/2 DONE | 2 min | 1 min |
 | 3. Run Bot | 2/2 DONE | 3 min | 1.5 min |
-| 4. Claude Bot | 2/4 | 4 min | 2 min |
+| 4. Claude Bot | 3/4 | 5 min | 1.67 min |
 
 **Recent Trend:**
 - Last 5 plans: 3 min, 1 min, 1 min, 3 min, 1 min
@@ -73,6 +73,10 @@ Recent decisions affecting current work:
 - [04-02]: uuid5 implemented without NuGet — SHA1.HashData available in .NET BCL; no extra dependency needed
 - [04-02]: ConcurrentDictionary.TryAdd as session guard — atomic, lock-free; no SemaphoreSlim needed for concurrency exclusion
 - [04-02]: sessionId prefixes with "hama:" to match Python uuid.uuid5(NAMESPACE_URL, f"hama:{threadKey}")
+- [04-03]: claudeHandler is non-private let binding — required for partial application into SocketEngine.runAsync
+- [04-03]: Bot.Claude.ClaudeConfig.load() uses fully-qualified name in main — disambiguates opened module from type name
+- [04-03]: clip applied before code fence wrapping; empty trimmed output yields "(no output)" sentinel
+- [04-03]: releaseSession in finally block — session guard released even on invokeClaudeCli exception
 
 ### Pending Todos
 
@@ -96,17 +100,18 @@ None yet.
 
 Build: `dotnet build Bots.sln` — 0 warnings, 0 errors
 
-## Bot.Claude — Plan 02 State
+## Bot.Claude — Plan 03 State
 
-`SessionState.fs` complete. Compile order: **ClaudeConfig.fs → SessionState.fs → Program.fs**
+`Program.fs` complete. Compile order: **ClaudeConfig.fs → SessionState.fs → Program.fs**
 
 | File | Provides |
 |------|----------|
 | ClaudeConfig.fs | ClaudeConfig type, load(), invokeClaudeCli, expandHome, clip |
 | SessionState.fs | uuid5, sessionId, ClaudeState record, create(), tryAcquireSession, releaseSession |
+| Program.fs | claudeHandler (/cd, /pwd, Claude CLI, session guard, truncation), main entry point |
 
 ## Session Continuity
 
-Last session: 2026-02-20T03:57:00Z
-Stopped at: Completed 04-02-PLAN.md — SessionState.fs (phase 4 in progress, 2/4 done)
+Last session: 2026-02-20T04:00:00Z
+Stopped at: Completed 04-03-PLAN.md — Program.fs claudeHandler (phase 4 in progress, 3/4 done)
 Resume file: None
