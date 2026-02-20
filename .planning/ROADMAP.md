@@ -61,11 +61,11 @@ Plans:
   2. Sending `@run-bot rm -rf /` (or any non-whitelisted command) returns a rejection message, not command execution
   3. Command output longer than 3000 characters is truncated before posting to Slack — no message exceeds the limit
   4. The run bot builds and runs as an independent executable and Docker container, separate from the echo bot
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 03-01: Run handler — whitelist check, command dispatch, output truncation, thread reply
-- [ ] 03-02: Run bot Dockerfile and integration validation
+- [ ] 03-01-PLAN.md — Run handler: whitelist map, dispatchCommand, executeCommand, output truncation, thread reply
+- [ ] 03-02-PLAN.md — Bot.Third Dockerfile: multi-stage Alpine build and smoke test
 
 ### Phase 4: Claude Bot
 **Goal**: The claude bot invokes the Claude CLI for each @mention, maintains per-thread session continuity, supports /cd and /pwd commands, and handles long-running calls correctly — without duplicate execution or hanging indefinitely.
@@ -111,6 +111,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 |-------|----------------|--------|-----------|
 | 1. Shared Library | 4/4 | Complete ✓ | 2026-02-20 |
 | 2. Echo Bot | 2/2 | Complete ✓ | 2026-02-20 |
-| 3. Run Bot | 0/2 | Not started | - |
+| 3. Run Bot | 0/2 | Planned | - |
 | 4. Claude Bot | 0/4 | Not started | - |
 | 5. Hardening | 0/4 | Not started | - |
