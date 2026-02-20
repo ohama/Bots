@@ -77,13 +77,13 @@ Plans:
   3. Claude CLI calls that run longer than 120 seconds are terminated and the thread receives a timeout reply
   4. Sending `/cd /tmp` changes the working directory for that thread; subsequent `/pwd` returns `/tmp`; other threads are unaffected
   5. Responses longer than 3500 characters are truncated before posting to Slack
-**Plans**: TBD
+**Plans**: 4 plans
 
 Plans:
-- [ ] 04-01: Claude subprocess — invoke claude CLI, concurrent stdout/stderr reads, timeout via CancellationTokenSource
-- [ ] 04-02: Session state — ConcurrentDictionary for per-thread session IDs and working directories, session guard
-- [ ] 04-03: Claude handler and Program.fs — wire state + subprocess to Slack.Common, /cd and /pwd commands, output truncation
-- [ ] 04-04: Claude bot Dockerfile and integration validation
+- [ ] 04-01-PLAN.md — ClaudeConfig + invokeClaudeCli: env-var config, subprocess with CLAUDECODE removal, concurrent I/O, CancellationTokenSource timeout
+- [ ] 04-02-PLAN.md — SessionState: UUID5 session IDs, ClaudeState record, ConcurrentDictionary session guard
+- [ ] 04-03-PLAN.md — Program.fs: claudeHandler with /cd, /pwd, Claude invocation, session guard, clip, main entry point
+- [ ] 04-04-PLAN.md — Dockerfile and integration validation: Docker build, live Slack interaction, end-to-end test
 
 ### Phase 5: Hardening
 **Goal**: All three bots run reliably under Docker Compose, shut down cleanly on SIGTERM, deduplicate Slack retry events, and emit structured operational logs — production-ready.
