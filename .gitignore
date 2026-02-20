@@ -2,6 +2,7 @@
 .env.hama
 .env.echo
 .env.claude
+.env.shell
 python/hama/.env
 python/claude/.env
 
