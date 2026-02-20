@@ -11,6 +11,7 @@ type ClaudeConfig = {
     TimeoutSec: int
     MaxReplyChars: int
     BaseDir: string
+    TemplateDir: string option
 }
 
 let expandHome (path: string) =
@@ -39,7 +40,13 @@ let load () : ClaudeConfig =
         let expanded = expandHome raw
         if Directory.Exists expanded then expanded
         else expandHome "~"
-    { ClaudeBin = claudeBin; TimeoutSec = timeoutSec; MaxReplyChars = maxReplyChars; BaseDir = baseDir }
+    let templateDir =
+        match Environment.GetEnvironmentVariable("HAMA_TEMPLATE_DIR") with
+        | null | "" -> None
+        | v ->
+            let expanded = expandHome v
+            if Directory.Exists expanded then Some expanded else None
+    { ClaudeBin = claudeBin; TimeoutSec = timeoutSec; MaxReplyChars = maxReplyChars; BaseDir = baseDir; TemplateDir = templateDir }
 
 /// Run claude CLI process with given arguments.
 /// CRITICAL: psi.Environment.Remove("CLAUDECODE") — without this, Claude CLI refuses to start
@@ -88,13 +95,14 @@ let invokeClaudeCli
     (timeoutSec: int) : Task<Result<string, string>> =
     task {
         // Try --resume first (handles existing sessions and bot restarts)
-        let! result = runClaude claudeBin ["-p"; prompt; "--resume"; sessionId] cwd timeoutSec
+        let dangerFlag = "--dangerously-skip-permissions"
+        let! result = runClaude claudeBin ["-p"; prompt; "--resume"; sessionId; dangerFlag] cwd timeoutSec
         match result with
         | Ok _ -> return result
         | Error err when err.Contains("Session") || err.Contains("session") ->
             // Session doesn't exist yet — start fresh without session flag
             printfn "[Bot.Claude] resume failed, starting fresh session"
-            return! runClaude claudeBin ["-p"; prompt] cwd timeoutSec
+            return! runClaude claudeBin ["-p"; prompt; dangerFlag] cwd timeoutSec
         | _ -> return result
     }
 

@@ -14,6 +14,14 @@ open Bot.Claude.SessionState
 let private stripMention (text: string) : string =
     Regex.Replace(text, @"<@[^>]+>\s*", "").Trim()
 
+/// Recursively copy a directory tree (cp -r equivalent).
+let rec private copyDirectory (src: string) (dst: string) =
+    Directory.CreateDirectory(dst) |> ignore
+    for file in Directory.GetFiles(src) do
+        File.Copy(file, Path.Combine(dst, Path.GetFileName(file)))
+    for dir in Directory.GetDirectories(src) do
+        copyDirectory dir (Path.Combine(dst, Path.GetFileName(dir)))
+
 let private expandHome (path: string) =
     if path.StartsWith("~") then
         Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) + path.[1..]
@@ -49,7 +57,16 @@ let private processMessage
                 state.ThreadDirs.[threadKey] <- expandedPath
                 do! Api.postMessage http slackConfig.BotToken channel (sprintf "cwd: %s" expandedPath) (Some threadKey)
             else
-                do! Api.postMessage http slackConfig.BotToken channel (sprintf ":x: not dir: %s" expandedPath) (Some threadKey)
+                match claudeConfig.TemplateDir with
+                | Some tmpl ->
+                    try
+                        copyDirectory tmpl expandedPath
+                        state.ThreadDirs.[threadKey] <- expandedPath
+                        do! Api.postMessage http slackConfig.BotToken channel (sprintf "cwd: %s (created from template)" expandedPath) (Some threadKey)
+                    with ex ->
+                        do! Api.postMessage http slackConfig.BotToken channel (sprintf ":x: failed to create %s: %s" expandedPath ex.Message) (Some threadKey)
+                | None ->
+                    do! Api.postMessage http slackConfig.BotToken channel (sprintf ":x: not dir: %s" expandedPath) (Some threadKey)
 
         elif cleaned = "/pwd" then
             let cwd =
