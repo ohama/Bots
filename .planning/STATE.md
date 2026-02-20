@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-02-20)
 ## Current Position
 
 Phase: 5 of 5 (Hardening)
-Plan: Not started
-Status: Phase 4 complete, Phase 5 not yet planned
-Last activity: 2026-02-20 — Phase 4 verified and completed (all 4 plans, 5/5 must-haves)
+Plan: 2 of 4 in phase (05-02 complete)
+Status: In progress
+Last activity: 2026-02-20 — Completed 05-02-PLAN.md (Docker Compose orchestration)
 
-Progress: [████████████░░] 80% (12/16 plans complete — 4+2+2+4=12 done, 4 remaining in Phase 5)
+Progress: [█████████████░] 81% (13/16 plans complete — 4+2+2+4+1=13 done, 3 remaining in Phase 5)
 
 ## Performance Metrics
 
@@ -35,6 +35,8 @@ Progress: [████████████░░] 80% (12/16 plans complete
 **Recent Trend:**
 - Last 5 plans: 1 min, 1 min, 3 min, 1 min, 2 min
 - Trend: fast
+
+| 5. Hardening | 2/4 (in progress) | ~1 min | ~1 min |
 
 *Updated after each plan completion*
 
@@ -79,6 +81,11 @@ Recent decisions affecting current work:
 - [04-03]: releaseSession in finally block — session guard released even on invokeClaudeCli exception
 - [04-04]: Dockerfile does NOT bundle claude CLI — host mount required for deployment
 - [04-04]: Auth credentials (~/.claude.json, ~/.claude) also require host mount into container
+- [05-02]: env_file per service (not shared) — each bot has independent credentials matching separate Slack app registrations
+- [05-02]: bind mount for /Users/ohama/.local/bin/claude (read_only: true) — host claude binary not bundled in image
+- [05-02]: bind mount for /Users/ohama/.claude — claude CLI auth state must persist from host; no re-login in container
+- [05-02]: stop_grace_period: 15s — allows Socket Mode disconnect and in-flight message completion before SIGKILL
+- [05-02]: restart: unless-stopped — auto-restart on crash/reboot, honoring explicit docker compose down
 
 ### Pending Todos
 
@@ -115,6 +122,6 @@ Complete. Compile order: **ClaudeConfig.fs → SessionState.fs → Program.fs**
 
 ## Session Continuity
 
-Last session: 2026-02-20T04:20:00Z
-Stopped at: Phase 4 complete, Phase 5 not yet started
+Last session: 2026-02-20T04:35:46Z
+Stopped at: Completed 05-02-PLAN.md (Docker Compose orchestration)
 Resume file: None
