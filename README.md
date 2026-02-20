@@ -123,3 +123,12 @@ SocketEngine.runAsync http config (handler http config) cts.Token
 | `@bot /pwd` | Show current working directory |
 
 Features: per-thread session continuity (UUID5), concurrent execution guard, 120s timeout, 3500-char response limit.
+
+## Guides
+
+| Guide | Description |
+|-------|-------------|
+| [Compile](guide/compile.md) | Build the solution, publish binaries |
+| [Install](guide/install.md) | Prerequisites, Slack app setup, environment variables |
+| [Deployment](guide/deployment.md) | Docker Compose, local execution, operations |
+| [Usage](guide/usage.md) | Bot commands, examples, troubleshooting |
