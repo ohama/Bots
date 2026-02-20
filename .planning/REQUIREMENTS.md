@@ -49,10 +49,10 @@
 
 ### Infrastructure
 
-- [ ] **INFR-01**: Alpine 기반 .NET 런타임 Docker 이미지 (multi-stage 빌드)
-- [ ] **INFR-02**: Docker Compose로 3개 봇 통합 실행
-- [ ] **INFR-03**: SIGTERM 시 WebSocket 정상 종료 (close code 1000)
-- [ ] **INFR-04**: 연결/ACK/에러 이벤트 구조화 stdout 로깅
+- [x] **INFR-01**: Alpine 기반 .NET 런타임 Docker 이미지 (multi-stage 빌드)
+- [x] **INFR-02**: Docker Compose로 3개 봇 통합 실행
+- [x] **INFR-03**: SIGTERM 시 WebSocket 정상 종료 (close code 1000)
+- [x] **INFR-04**: 연결/ACK/에러 이벤트 구조화 stdout 로깅
 
 ## v2 Requirements
 
@@ -105,10 +105,10 @@
 | CLDE-07 | Phase 4 | Complete |
 | CLDE-08 | Phase 4 | Complete |
 | CLDE-09 | Phase 4 | Complete |
-| INFR-01 | Phase 5 | Pending |
-| INFR-02 | Phase 5 | Pending |
-| INFR-03 | Phase 5 | Pending |
-| INFR-04 | Phase 5 | Pending |
+| INFR-01 | Phase 5 | Complete |
+| INFR-02 | Phase 5 | Complete |
+| INFR-03 | Phase 5 | Complete |
+| INFR-04 | Phase 5 | Complete |
 
 **Coverage:**
 - v1 requirements: 31 total
@@ -117,4 +117,4 @@
 
 ---
 *Requirements defined: 2026-02-20*
-*Last updated: 2026-02-20 — Phase 4 requirements (27/31) marked Complete*
+*Last updated: 2026-02-20 — All 31/31 requirements Complete*

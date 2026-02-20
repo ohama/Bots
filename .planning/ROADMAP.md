@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Echo Bot** - Validate the protocol end-to-end with the simplest possible handler
 - [x] **Phase 3: Run Bot** - Add whitelisted command execution with subprocess and output truncation
 - [x] **Phase 4: Claude Bot** - Add Claude CLI subprocess, per-thread session state, and long-running handler support
-- [ ] **Phase 5: Hardening** - Production readiness: Docker Compose, graceful shutdown, structured logging, retry deduplication
+- [x] **Phase 5: Hardening** - Production readiness: Docker Compose, graceful shutdown, structured logging, retry deduplication
 
 ## Phase Details
 
@@ -97,8 +97,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 05-01-PLAN.md — Graceful shutdown + structured logging: PosixSignalRegistration SIGTERM in all 3 bots, CloseAsync code 1000 in SocketEngine, structured event=xxx log format
-- [ ] 05-02-PLAN.md — Docker Compose: compose.yaml for all three bots, .env.*.example templates, .gitignore
+- [x] 05-01-PLAN.md — Graceful shutdown + structured logging: PosixSignalRegistration SIGTERM in all 3 bots, CloseAsync code 1000 in SocketEngine, structured event=xxx log format
+- [x] 05-02-PLAN.md — Docker Compose: compose.yaml for all three bots, .env.*.example templates, .gitignore
 
 ## Progress
 
@@ -111,4 +111,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 2. Echo Bot | 2/2 | Complete ✓ | 2026-02-20 |
 | 3. Run Bot | 2/2 | Complete ✓ | 2026-02-20 |
 | 4. Claude Bot | 4/4 | Complete ✓ | 2026-02-20 |
-| 5. Hardening | 0/2 | Not started | - |
+| 5. Hardening | 2/2 | Complete ✓ | 2026-02-20 |

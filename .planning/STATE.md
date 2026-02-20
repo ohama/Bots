@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-20)
 
 **Core value:** 기존 Python 봇과 동일한 기능을 F#으로 타입 안전하게 구현 — eliminate runtime errors with compile-time type safety
-**Current focus:** Phase 5 — Hardening
+**Current focus:** Milestone complete — all 5 phases done
 
 ## Current Position
 
-Phase: 5 of 5 (Hardening)
-Plan: 2 of 4 in phase (05-01 and 05-02 complete)
-Status: In progress
-Last activity: 2026-02-20 — Completed 05-01-PLAN.md (SIGTERM graceful shutdown + structured logging)
+Phase: 5 of 5 (Hardening) — COMPLETE
+Plan: All plans complete
+Status: All 5 phases executed and verified
+Last activity: 2026-02-20 — Phase 5 verified and completed (2 plans, 4/4 must-haves)
 
-Progress: [█████████████░] 88% (14/16 plans complete — 4+2+2+4+2=14 done, 2 remaining in Phase 5)
+Progress: [████████████████] 100% (14/14 plans complete — 4+2+2+4+2=14 total)
 
 ## Performance Metrics
 
 **Velocity:**
 - Total plans completed: 14
-- Average duration: 1.4 min
-- Total execution time: ~20 min
+- Average duration: 1.5 min
+- Total execution time: ~21 min
 
 **By Phase:**
 
@@ -31,21 +31,13 @@ Progress: [█████████████░] 88% (14/16 plans complete
 | 2. Echo Bot | 2/2 DONE | 2 min | 1 min |
 | 3. Run Bot | 2/2 DONE | 3 min | 1.5 min |
 | 4. Claude Bot | 4/4 DONE | 7 min | 1.75 min |
-
-**Recent Trend:**
-- Last 5 plans: 1 min, 1 min, 3 min, 1 min, 2 min
-- Trend: fast
-
-| 5. Hardening | 2/4 (in progress) | ~3 min | ~1.5 min |
-
-*Updated after each plan completion*
+| 5. Hardening | 2/2 DONE | 3 min | 1.5 min |
 
 ## Accumulated Context
 
 ### Decisions
 
-Decisions are logged in PROJECT.md Key Decisions table.
-Recent decisions affecting current work:
+All decisions from all phases:
 
 - [Setup]: No Slack SDK — implement WebSocket + REST API directly using .NET 10 primitives
 - [Setup]: Bots stay as 3 separate processes — independent deployment and restart
@@ -81,51 +73,20 @@ Recent decisions affecting current work:
 - [04-03]: releaseSession in finally block — session guard released even on invokeClaudeCli exception
 - [04-04]: Dockerfile does NOT bundle claude CLI — host mount required for deployment
 - [04-04]: Auth credentials (~/.claude.json, ~/.claude) also require host mount into container
-- [05-01]: CloseAsync placed inside outer while loop body (ws scope) in else branch — ws declared with use inside the loop, out of scope after loop exits
-- [05-01]: CancellationToken.None used for CloseAsync — using cancelled ct puts socket in Aborted state, producing close code 1006
-- [05-01]: ctx.Cancel <- true in SIGTERM handler — without it OS kills process immediately after handler returns
-- [05-01]: event=ack_sent log added after sendAck — all SocketEngine events now structured key=value format
-- [05-02]: env_file per service (not shared) — each bot has independent credentials matching separate Slack app registrations
-- [05-02]: bind mount for /Users/ohama/.local/bin/claude (read_only: true) — host claude binary not bundled in image
-- [05-02]: bind mount for /Users/ohama/.claude — claude CLI auth state must persist from host; no re-login in container
-- [05-02]: stop_grace_period: 15s — allows Socket Mode disconnect and in-flight message completion before SIGKILL
-- [05-02]: restart: unless-stopped — auto-restart on crash/reboot, honoring explicit docker compose down
-
-### Pending Todos
-
-None yet.
+- [05-01]: PosixSignalRegistration.Create for SIGTERM — .NET 10 removed default handler
+- [05-01]: CloseAsync with CancellationToken.None — using cancelled ct puts socket in Aborted state
+- [05-01]: ctx.Cancel <- true in SIGTERM handler — without it OS kills process immediately
+- [05-01]: Structured log format: event=xxx key=value (no logging library needed)
+- [05-02]: compose.yaml (no version key) — Compose Spec v2+
+- [05-02]: restart: unless-stopped — respects docker compose down
+- [05-02]: stop_grace_period: 15s — allows WebSocket close handshake
+- [05-02]: env_file per bot — credentials never in committed files
 
 ### Blockers/Concerns
 
-- [Phase 4 resolved]: All Claude CLI flags validated, CLAUDECODE removal tested, session continuity confirmed via live Slack interaction
-- [Phase 1 resolved]: SemaphoreSlim(1,1) fallback applied — FSharp.Control.Websockets.TPL.ThreadSafeWebSocket API incompatible in 0.3.0
-
-## Shared Library — Final State
-
-`Slack.Common` is complete. Compile order: **Config.fs → Types.fs → Api.fs → SocketEngine.fs**
-
-| File | Provides |
-|------|----------|
-| Config.fs | SlackConfig (AppToken, BotToken) |
-| Types.fs | SlackEnvelope DU (Hello/EventsApi/Disconnect), parseEnvelope, parseEvent |
-| Api.fs | openConnection (apps.connections.open), postMessage (chat.postMessage) |
-| SocketEngine.fs | runAsync — full Socket Mode lifecycle (connect, receive, ACK, retry suppress, reconnect) |
-
-Build: `dotnet build Bots.sln` — 0 warnings, 0 errors
-
-## Bot.Claude — Final State
-
-Complete. Compile order: **ClaudeConfig.fs → SessionState.fs → Program.fs**
-
-| File | Provides |
-|------|----------|
-| ClaudeConfig.fs | ClaudeConfig type, load(), invokeClaudeCli, expandHome, clip |
-| SessionState.fs | uuid5, sessionId, ClaudeState record, create(), tryAcquireSession, releaseSession |
-| Program.fs | claudeHandler (/cd, /pwd, Claude CLI, session guard, truncation), main entry point |
-| Dockerfile | Multi-stage Alpine build (sdk:10.0 → runtime:10.0-alpine) |
+All resolved.
 
 ## Session Continuity
 
-Last session: 2026-02-20T04:36:00Z
-Stopped at: Completed 05-01-PLAN.md (SIGTERM graceful shutdown + structured logging)
-Resume file: None
+Last session: 2026-02-20
+Status: Milestone complete — all 31 requirements satisfied
