@@ -30,10 +30,10 @@
 
 ### Run Bot
 
-- [ ] **RUN-01**: 화이트리스트 명령어 실행 (pwd, ls, uptime, whoami)
-- [ ] **RUN-02**: 허용되지 않은 명령어 거부 메시지 응답
-- [ ] **RUN-03**: 명령어 출력 3000자 제한 (truncation)
-- [ ] **RUN-04**: 독립 실행 파일로 빌드 및 실행
+- [x] **RUN-01**: 화이트리스트 명령어 실행 (pwd, ls, uptime, whoami)
+- [x] **RUN-02**: 허용되지 않은 명령어 거부 메시지 응답
+- [x] **RUN-03**: 명령어 출력 3000자 제한 (truncation)
+- [x] **RUN-04**: 독립 실행 파일로 빌드 및 실행
 
 ### Claude Bot
 
@@ -92,10 +92,10 @@
 | SLIB-04 | Phase 1 | Complete |
 | ECHO-01 | Phase 2 | Complete |
 | ECHO-02 | Phase 2 | Complete |
-| RUN-01 | Phase 3 | Pending |
-| RUN-02 | Phase 3 | Pending |
-| RUN-03 | Phase 3 | Pending |
-| RUN-04 | Phase 3 | Pending |
+| RUN-01 | Phase 3 | Complete |
+| RUN-02 | Phase 3 | Complete |
+| RUN-03 | Phase 3 | Complete |
+| RUN-04 | Phase 3 | Complete |
 | CLDE-01 | Phase 4 | Pending |
 | CLDE-02 | Phase 4 | Pending |
 | CLDE-03 | Phase 4 | Pending |
@@ -117,4 +117,4 @@
 
 ---
 *Requirements defined: 2026-02-20*
-*Last updated: 2026-02-20 — Phase 2 requirements (14/31) marked Complete*
+*Last updated: 2026-02-20 — Phase 3 requirements (18/31) marked Complete*

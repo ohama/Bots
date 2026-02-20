@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Shared Library** - Build Slack.Common — the Socket Mode protocol foundation all bots depend on
 - [x] **Phase 2: Echo Bot** - Validate the protocol end-to-end with the simplest possible handler
-- [ ] **Phase 3: Run Bot** - Add whitelisted command execution with subprocess and output truncation
+- [x] **Phase 3: Run Bot** - Add whitelisted command execution with subprocess and output truncation
 - [ ] **Phase 4: Claude Bot** - Add Claude CLI subprocess, per-thread session state, and long-running handler support
 - [ ] **Phase 5: Hardening** - Production readiness: Docker Compose, graceful shutdown, structured logging, retry deduplication
 
@@ -64,8 +64,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — Run handler: whitelist map, dispatchCommand, executeCommand, output truncation, thread reply
-- [ ] 03-02-PLAN.md — Bot.Third Dockerfile: multi-stage Alpine build and smoke test
+- [x] 03-01-PLAN.md — Run handler: whitelist map, dispatchCommand, executeCommand, output truncation, thread reply
+- [x] 03-02-PLAN.md — Bot.Third Dockerfile: multi-stage Alpine build and smoke test
 
 ### Phase 4: Claude Bot
 **Goal**: The claude bot invokes the Claude CLI for each @mention, maintains per-thread session continuity, supports /cd and /pwd commands, and handles long-running calls correctly — without duplicate execution or hanging indefinitely.
@@ -111,6 +111,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 |-------|----------------|--------|-----------|
 | 1. Shared Library | 4/4 | Complete ✓ | 2026-02-20 |
 | 2. Echo Bot | 2/2 | Complete ✓ | 2026-02-20 |
-| 3. Run Bot | 0/2 | Planned | - |
+| 3. Run Bot | 2/2 | Complete ✓ | 2026-02-20 |
 | 4. Claude Bot | 0/4 | Not started | - |
 | 5. Hardening | 0/4 | Not started | - |
