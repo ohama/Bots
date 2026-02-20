@@ -2,6 +2,12 @@
 .env.hama
 .env.third
 .env.claude
+python/hama/.env
+python/claude/.env
+
+# Python
+.venv/
+__pycache__/
 
 # .NET build outputs
 bin/
