@@ -46,11 +46,11 @@ Plans:
   1. Sending @mention to the echo bot in Slack produces a reply in the same thread containing the original message text (bot mention stripped)
   2. `dotnet run --project Echo` starts the bot, connects, and begins processing events; `dotnet publish` produces a self-contained executable that runs standalone
   3. The echo bot Docker image builds successfully (multi-stage, runtime:10.0-alpine base) and the container starts and connects to Slack
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 02-01: Echo handler and Program.fs — wire Slack.Common to a handler that echoes the mention text back in-thread
-- [ ] 02-02: Echo bot Dockerfile — multi-stage Alpine build and smoke test
+- [ ] 02-01-PLAN.md — Echo handler and Program.fs: wire Slack.Common to a handler that echoes the mention text back in-thread
+- [ ] 02-02-PLAN.md — Echo bot Dockerfile: multi-stage Alpine build and smoke test
 
 ### Phase 3: Run Bot
 **Goal**: The run bot executes whitelisted shell commands on demand and returns output to the requesting Slack thread, rejecting any command not on the whitelist.
