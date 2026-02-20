@@ -8,83 +8,52 @@
 /invite @봇이름
 ```
 
-모든 봇은 `@봇이름 메시지` 형태로 호출한다. 답변은 항상 스레드로 온다.
+모든 봇은 `@봇이름 메시지` 형태로 호출한다.
 
 ## Echo Bot (Bot.Echo)
 
-@mention한 텍스트를 그대로 에코한다.
+@mention한 텍스트를 그대로 에코한다. 채널에 직접 답장.
 
 ### 사용 예
 
 ```
-@echo-bot 안녕하세요
+@echo 안녕하세요
 → echo: 안녕하세요
 
-@echo-bot hello world
-→ echo: hello world
+@echo /help
+→ (도움말 표시)
 ```
 
 ### 동작
 
 - `<@UXXXXXXX>` 멘션 텍스트 자동 제거
-- 원본 메시지의 스레드에 `echo: <텍스트>` 답장
-- 스레드 안에서 멘션하면 같은 스레드에 답장
+- 채널에 직접 답장 (스레드가 아닌 채널)
 
-## Run Bot (Bot.Hama)
+## Shell Bot (Bot.Shell)
 
-화이트리스트에 등록된 시스템 명령어를 실행하고 결과를 반환한다.
-
-### 허용된 명령어
-
-| 명령어 | 설명 |
-|--------|------|
-| `pwd` | 현재 작업 디렉토리 |
-| `ls` | 파일 목록 |
-| `uptime` | 시스템 가동 시간 |
-| `whoami` | 현재 사용자 |
+셸 명령을 실행하고 결과를 반환한다. 채널에 직접 답장.
 
 ### 사용 예
 
 ```
-@run-bot run pwd
-→ /app
+@shell pwd
+→ /Users/ohama/bots
 
-@run-bot run uptime
-→ 10:23  up 5 days, 3:42, 1 user, load averages: 1.23 0.98 0.87
+@shell ls -la
+→ (파일 목록)
 
-@run-bot run ls
-→ Bot.Hama.dll
-  Bot.Hama.deps.json
-  ...
+@shell uptime
+→ 10:23  up 5 days, 3:42, ...
+
+@shell /help
+→ (도움말 표시)
 ```
 
-### 문법
+### 동작
 
-반드시 `run` 접두사를 붙여야 한다:
-
-```
-@run-bot run <명령어>
-```
-
-### 에러 케이스
-
-```
-# run 접두사 누락
-@run-bot pwd
-→ usage: @run-bot run <cmd>
-
-# 허용되지 않은 명령어
-@run-bot run rm -rf /
-→ not allowed: rm
-
-# 존재하지 않는 명령어
-@run-bot run xyz
-→ not allowed: xyz
-```
-
-### 출력 제한
-
-명령어 출력이 3000자를 초과하면 잘린다.
+- 임의의 셸 명령 실행 (`/bin/sh -c`)
+- 채널에 직접 답장 (스레드가 아닌 채널)
+- 출력이 3000자를 초과하면 잘린다
 
 ## Claude Bot (Bot.Claude)
 
@@ -93,7 +62,7 @@ Claude CLI를 호출하여 AI 응답을 생성한다. 스레드별 세션을 유
 ### 기본 사용
 
 ```
-@claude-bot F#에서 discriminated union이 뭐야?
+@claude F#에서 discriminated union이 뭐야?
 → Discriminated union은 F#의 대수적 데이터 타입으로...
 ```
 
@@ -103,36 +72,67 @@ Claude CLI를 호출하여 AI 응답을 생성한다. 스레드별 세션을 유
 
 ```
 # 첫 메시지
-@claude-bot Docker란?
+@claude Docker란?
 → Docker는 컨테이너 기반 가상화 플랫폼으로...
 
 # 같은 스레드에서 이어서
-@claude-bot 그래서 Kubernetes와 어떻게 다른 거야?
+@claude 그래서 Kubernetes와 어떻게 다른 거야?
 → (이전 Docker 설명 맥락을 기억하며 답변)
 ```
 
 새 스레드를 시작하면 새 세션으로 시작된다.
+
+### 스레드 자동 응답
+
+봇이 한 번 응답한 스레드에서는 `@claude`를 붙이지 않아도 자동으로 응답한다:
+
+```
+# 첫 메시지 — @mention 필요
+@claude /cd rollbook
+→ cwd: /Users/ohama/bots/rollbook
+
+# 같은 스레드에서 — @mention 불필요
+이 프로젝트 구조 설명해줘
+→ (자동으로 응답)
+
+README 내용 요약해줘
+→ (계속 자동 응답)
+```
+
+봇 자신의 메시지에는 반응하지 않는다. 스레드 바깥 채널 메시지에는 반응하지 않는다.
+
+**Slack 앱 설정 필요:**
+
+이 기능을 사용하려면 Slack 앱에 추가 설정이 필요하다:
+
+1. Event Subscriptions → Subscribe to bot events → `message.channels` 추가
+2. OAuth & Permissions → Bot Token Scopes → `channels:history` 추가
+3. 앱 재설치 (Install to Workspace)
 
 ### `/cd` — 작업 디렉토리 변경
 
 Claude CLI가 실행될 작업 디렉토리를 스레드별로 변경:
 
 ```
-@claude-bot /cd /tmp
+@claude /cd /tmp
 → cwd: /tmp
 
-@claude-bot /cd ~/projects
+@claude /cd ~/projects
 → cwd: /Users/ohama/projects
 
+# 상대 경로 지원
+@claude /cd rollbook
+→ cwd: /Users/ohama/bots/rollbook
+
 # 존재하지 않는 경로
-@claude-bot /cd /nonexistent
+@claude /cd /nonexistent
 → :x: not dir: /nonexistent
 ```
 
 ### `/pwd` — 현재 작업 디렉토리 확인
 
 ```
-@claude-bot /pwd
+@claude /pwd
 → /Users/ohama/bots
 ```
 
@@ -140,13 +140,13 @@ Claude CLI가 실행될 작업 디렉토리를 스레드별로 변경:
 
 ### 동시 실행 방지
 
-같은 스레드에서 Claude가 처리 중일 때 또 멘션하면:
+같은 스레드에서 Claude가 처리 중일 때 또 메시지를 보내면:
 
 ```
-@claude-bot 긴 질문...
+@claude 긴 질문...
 → (처리 중...)
 
-@claude-bot 또 다른 질문    # 같은 스레드에서
+또 다른 질문    # 같은 스레드에서
 → Claude is already processing in this thread. Please wait.
 ```
 
@@ -157,7 +157,7 @@ Claude CLI가 실행될 작업 디렉토리를 스레드별로 변경:
 Claude CLI가 120초(기본값) 내에 응답하지 않으면:
 
 ```
-@claude-bot 매우 복잡한 질문...
+@claude 매우 복잡한 질문...
 → error: timeout after 120s
 ```
 
@@ -165,53 +165,42 @@ Claude CLI가 120초(기본값) 내에 응답하지 않으면:
 
 ### 응답 길이 제한
 
-응답이 3500자(기본값)를 초과하면 잘리고 `...(truncated)` 표시:
-
-```
-@claude-bot 긴 코드를 작성해줘
-→ ```
-  (코드 내용...)
-  ...(truncated)
-  ```
-```
+응답이 3500자(기본값)를 초과하면 잘리고 `...(truncated)` 표시.
 
 제한은 `HAMA_MAX_REPLY_CHARS` 환경 변수로 조정.
 
 ### 빈 입력
 
 ```
-@claude-bot
+@claude
 → 메시지를 입력해주세요.
 ```
 
 ## 공통 동작
 
-### 스레드 답장
-
-모든 봇은 원본 메시지의 스레드에 답장한다. 채널에 직접 쓰지 않는다.
-
 ### Retry 처리
 
-Slack이 이벤트를 재전송하면(`retry_attempt > 0`) ACK만 보내고 핸들러를 실행하지 않는다. 따라서 중복 답장이 발생하지 않는다.
+Slack이 이벤트를 재전송하면(`retry_attempt > 0`) ACK만 보내고 핸들러를 실행하지 않는다. 중복 답장 없음.
 
-### 구조화 로그
+### 로그
 
-모든 봇은 stdout에 `event=xxx key=value` 형식 로그를 출력한다:
+모든 봇은 stdout에 로그를 출력한다:
 
 ```
 [SocketEngine] event=connected num_connections=1
 [SocketEngine] event=ack_sent envelope_id=abc123
-[SocketEngine] event=retry_suppressed envelope_id=def456
+[Bot.Claude] recv channel=C123 user=U456 text=hello
+[Bot.Shell] recv channel=C123 user=U456 cmd=pwd
 ```
 
-`docker compose logs`로 확인 가능.
+`make logs-claude`, `make logs-shell`, `make logs-echo`로 확인.
 
 ## 트러블슈팅
 
 ### 봇이 응답하지 않음
 
-1. 봇이 실행 중인지 확인: `make ps`
-2. 로그 확인: `make logs`
+1. 봇이 실행 중인지 확인: `make status`
+2. 로그 확인: `make logs-claude` (또는 `logs-shell`, `logs-echo`)
 3. `event=connected` 로그가 있는지 확인
 4. Slack에서 봇이 채널에 초대되었는지 확인
 
@@ -225,8 +214,10 @@ Slack이 이벤트를 재전송하면(`retry_attempt > 0`) ACK만 보내고 핸�
 
 - Claude CLI가 설치/인증되었는지 확인
 - 복잡한 프롬프트는 타임아웃 초과할 수 있음 → `HAMA_CLAUDE_TIMEOUT_SEC` 증가
-- 컨테이너 내에서 Claude CLI 바이너리 접근 가능한지 확인
 
-### `not allowed: <명령어>`
+### 스레드 자동 응답이 동작하지 않음
 
-Run 봇의 화이트리스트: `pwd`, `ls`, `uptime`, `whoami` 만 허용. 다른 명령어는 의도적으로 차단됨.
+- Slack 앱에 `message.channels` 이벤트가 등록되어 있는지 확인
+- Bot Token에 `channels:history` scope가 있는지 확인
+- 앱 재설치 했는지 확인
+- 봇이 해당 스레드에서 한 번이라도 응답한 적이 있는지 확인 (첫 메시지는 `@mention` 필요)

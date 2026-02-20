@@ -29,7 +29,7 @@ dotnet build Bots.sln
 특정 봇만 빌드할 때:
 
 ```bash
-dotnet build src/Bot.Hama/
+dotnet build src/Bot.Shell/
 dotnet build src/Bot.Echo/
 dotnet build src/Bot.Claude/
 ```
@@ -45,7 +45,7 @@ dotnet build Bots.sln -c Release
 프레임워크 의존 배포 (runtime 필요):
 
 ```bash
-dotnet publish src/Bot.Hama/ -c Release -o publish/Bot.Hama
+dotnet publish src/Bot.Shell/ -c Release -o publish/Bot.Shell
 dotnet publish src/Bot.Echo/ -c Release -o publish/Bot.Echo
 dotnet publish src/Bot.Claude/ -c Release -o publish/Bot.Claude
 ```
@@ -53,7 +53,7 @@ dotnet publish src/Bot.Claude/ -c Release -o publish/Bot.Claude
 실행:
 
 ```bash
-dotnet publish/Bot.Hama/Bot.Hama.dll
+dotnet publish/Bot.Shell/Bot.Shell.dll
 ```
 
 ## 빌드 정리
@@ -73,8 +73,8 @@ Bots.sln
 src/
   Slack.Common/          ← 공유 라이브러리 (Types, Config, Api, SocketEngine)
     Slack.Common.fsproj
-  Bot.Hama/              ← Run 봇 (Slack.Common 참조)
-    Bot.Hama.fsproj
+  Bot.Shell/              ← Run 봇 (Slack.Common 참조)
+    Bot.Shell.fsproj
   Bot.Echo/             ← Echo 봇 (Slack.Common 참조)
     Bot.Echo.fsproj
   Bot.Claude/            ← Claude 봇 (Slack.Common 참조)

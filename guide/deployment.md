@@ -13,7 +13,7 @@
 ### 1. 환경 변수 준비
 
 ```bash
-cp .env.hama.example .env.hama
+cp .env.shell.example .env.shell
 cp .env.echo.example .env.echo
 cp .env.claude.example .env.claude
 ```
@@ -40,7 +40,7 @@ docker compose ps
 
 ```
 NAME         SERVICE      STATUS
-bot-hama     bot-hama     running
+bot-shell     bot-shell     running
 bot-echo    bot-echo    running
 bot-claude   bot-claude   running
 ```
@@ -53,7 +53,7 @@ make logs
 docker compose logs -f
 
 # 특정 봇만:
-docker compose logs -f bot-hama
+docker compose logs -f bot-shell
 ```
 
 정상 연결 시 로그:
@@ -82,18 +82,18 @@ make down && make up
 또는 특정 봇만:
 
 ```bash
-docker compose up -d --build bot-hama
+docker compose up -d --build bot-shell
 ```
 
 ## compose.yaml 구성
 
 ```yaml
 services:
-  bot-hama:
-    build: { context: ., dockerfile: src/Bot.Hama/Dockerfile }
+  bot-shell:
+    build: { context: ., dockerfile: src/Bot.Shell/Dockerfile }
     restart: unless-stopped      # 크래시 시 자동 재시작
     stop_grace_period: 15s       # WebSocket close 대기 시간
-    env_file: .env.hama          # 봇별 환경 변수
+    env_file: .env.shell          # 봇별 환경 변수
 
   bot-echo:
     # ... (동일 패턴)
@@ -131,7 +131,7 @@ volumes:
 개별 이미지만 빌드할 때:
 
 ```bash
-make docker-hama     # bot-hama 이미지
+make docker-shell     # bot-shell 이미지
 make docker-echo     # bot-echo 이미지
 make docker-claude   # bot-claude 이미지
 make docker-all      # 전체
@@ -162,7 +162,7 @@ export SLACK_BOT_TOKEN=xoxb-...
 export SLACK_APP_TOKEN=xapp-...
 
 # 봇 실행 (Ctrl+C로 종료)
-make run-hama
+make run-shell
 make run-echo
 make run-claude
 ```
@@ -228,12 +228,12 @@ make build           # dotnet build Bots.sln
 make clean           # 빌드 산출물 삭제
 
 # 로컬 실행
-make run-hama        # Hama 봇 (foreground)
+make run-shell        # Hama 봇 (foreground)
 make run-echo        # Echo 봇 (foreground)
 make run-claude      # Claude 봇 (foreground)
 
 # Docker 이미지
-make docker-hama     # Hama 봇 이미지 빌드
+make docker-shell     # Hama 봇 이미지 빌드
 make docker-echo     # Echo 봇 이미지 빌드
 make docker-claude   # Claude 봇 이미지 빌드
 make docker-all      # 전체 이미지 빌드
