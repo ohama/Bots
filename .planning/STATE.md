@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-20)
 ## Current Position
 
 Phase: 4 of 5 (Claude Bot)
-Plan: 1 of 4 in phase 4 (In progress)
+Plan: 2 of 4 in phase 4 (In progress)
 Status: In progress
-Last activity: 2026-02-20 — Completed 04-01-PLAN.md (ClaudeConfig.fs — config and subprocess layer)
+Last activity: 2026-02-20 — Completed 04-02-PLAN.md (SessionState.fs — UUID5, ClaudeState, session guard)
 
-Progress: [█████████░] 56% (9/16 plans complete — 4+2+2+4+4=16 total)
+Progress: [█████████░] 63% (10/16 plans complete — 4+2+2+4+4=16 total)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 9
-- Average duration: 1.4 min
-- Total execution time: 12 min
+- Total plans completed: 10
+- Average duration: 1.3 min
+- Total execution time: 13 min
 
 **By Phase:**
 
@@ -30,10 +30,10 @@ Progress: [█████████░] 56% (9/16 plans complete — 4+2+2+4+
 | 1. Shared Library | 4/4 DONE | 7 min | 1.75 min |
 | 2. Echo Bot | 2/2 DONE | 2 min | 1 min |
 | 3. Run Bot | 2/2 DONE | 3 min | 1.5 min |
-| 4. Claude Bot | 1/4 | 3 min | 3 min |
+| 4. Claude Bot | 2/4 | 4 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 1 min, 3 min, 1 min, 1 min, 3 min
+- Last 5 plans: 3 min, 1 min, 1 min, 3 min, 1 min
 - Trend: fast
 
 *Updated after each plan completion*
@@ -70,6 +70,9 @@ Recent decisions affecting current work:
 - [04-01]: ReadToEndAsync for stdout+stderr must start BEFORE WaitForExitAsync — confirmed pattern from 03-01, critical for Claude CLI which may produce large output
 - [04-01]: expandHome is non-private — Program.fs reuses it for /cd command path expansion
 - [04-01]: invokeClaudeCli returns Result<string,string> — Ok(stdout+stderr) on success, Error(message) on timeout/exception
+- [04-02]: uuid5 implemented without NuGet — SHA1.HashData available in .NET BCL; no extra dependency needed
+- [04-02]: ConcurrentDictionary.TryAdd as session guard — atomic, lock-free; no SemaphoreSlim needed for concurrency exclusion
+- [04-02]: sessionId prefixes with "hama:" to match Python uuid.uuid5(NAMESPACE_URL, f"hama:{threadKey}")
 
 ### Pending Todos
 
@@ -77,7 +80,7 @@ None yet.
 
 ### Blockers/Concerns
 
-- [Phase 4 partially resolved]: claude -p <prompt> --session-id <uuid> flag set is codified in ClaudeConfig.fs — validate against installed binary during 04-02 integration testing
+- [Phase 4 partially resolved]: claude -p <prompt> --session-id <uuid> flag set is codified in ClaudeConfig.fs — validate against installed binary during 04-03 integration testing
 - [Phase 1 resolved]: SemaphoreSlim(1,1) fallback applied — FSharp.Control.Websockets.TPL.ThreadSafeWebSocket API incompatible in 0.3.0
 
 ## Shared Library — Final State
@@ -93,16 +96,17 @@ None yet.
 
 Build: `dotnet build Bots.sln` — 0 warnings, 0 errors
 
-## Bot.Claude — Plan 01 State
+## Bot.Claude — Plan 02 State
 
-`ClaudeConfig.fs` complete. Compile order: **ClaudeConfig.fs → Program.fs**
+`SessionState.fs` complete. Compile order: **ClaudeConfig.fs → SessionState.fs → Program.fs**
 
 | File | Provides |
 |------|----------|
 | ClaudeConfig.fs | ClaudeConfig type, load(), invokeClaudeCli, expandHome, clip |
+| SessionState.fs | uuid5, sessionId, ClaudeState record, create(), tryAcquireSession, releaseSession |
 
 ## Session Continuity
 
-Last session: 2026-02-20T03:56:45Z
-Stopped at: Completed 04-01-PLAN.md — ClaudeConfig.fs (phase 4 in progress, 1/4 done)
+Last session: 2026-02-20T03:57:00Z
+Stopped at: Completed 04-02-PLAN.md — SessionState.fs (phase 4 in progress, 2/4 done)
 Resume file: None
