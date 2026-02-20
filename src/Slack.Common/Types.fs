@@ -26,11 +26,25 @@ type AppMentionEvent = {
     user: string
 }
 
+/// A plain message event (no @mention required).
+/// Used for thread auto-reply: once a bot replies in a thread, subsequent messages
+/// in that thread are captured as Message events.
+type MessageEvent = {
+    text: string
+    ts: string
+    thread_ts: string option
+    channel: string
+    user: string
+    /// Bot messages have bot_id set — used to filter out the bot's own messages.
+    bot_id: string option
+}
+
 /// Discriminated union for the Slack event inside the payload.
 /// Unknown event types are captured by OtherEvent to avoid parse errors.
 [<RequireQualifiedAccess>]
 type SlackEvent =
     | AppMention of AppMentionEvent
+    | Message of MessageEvent
     | OtherEvent
 
 /// Inner payload carried by an events_api envelope.
@@ -146,4 +160,32 @@ let parseEvent (envelope: EventsApiEnvelope) : SlackEvent =
             channel = channel
             user = user
         }
+    | "message" ->
+        // Skip message subtypes (bot_message, message_changed, etc.)
+        match eventEl.TryGetProperty("subtype") with
+        | true, _ -> SlackEvent.OtherEvent
+        | false, _ ->
+            let text = eventEl.GetProperty("text").GetString()
+            let ts = eventEl.GetProperty("ts").GetString()
+            let threadTs =
+                match eventEl.TryGetProperty("thread_ts") with
+                | true, el when el.ValueKind <> JsonValueKind.Null -> Some (el.GetString())
+                | _ -> None
+            let channel = eventEl.GetProperty("channel").GetString()
+            let user =
+                match eventEl.TryGetProperty("user") with
+                | true, el when el.ValueKind <> JsonValueKind.Null -> el.GetString()
+                | _ -> ""
+            let botId =
+                match eventEl.TryGetProperty("bot_id") with
+                | true, el when el.ValueKind <> JsonValueKind.Null -> Some (el.GetString())
+                | _ -> None
+            SlackEvent.Message {
+                text = text
+                ts = ts
+                thread_ts = threadTs
+                channel = channel
+                user = user
+                bot_id = botId
+            }
     | _ -> SlackEvent.OtherEvent

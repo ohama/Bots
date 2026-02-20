@@ -35,11 +35,14 @@ let sessionId (threadKey: string) : string =
 type ClaudeState = {
     ThreadDirs: ConcurrentDictionary<string, string>
     SessionGuard: ConcurrentDictionary<string, bool>
+    /// Threads where the bot has replied — subsequent messages auto-respond without @mention
+    ActiveThreads: ConcurrentDictionary<string, bool>
 }
 
 let create () : ClaudeState = {
     ThreadDirs = ConcurrentDictionary<string, string>()
     SessionGuard = ConcurrentDictionary<string, bool>()
+    ActiveThreads = ConcurrentDictionary<string, bool>()
 }
 
 let tryAcquireSession (state: ClaudeState) (threadKey: string) : bool =
