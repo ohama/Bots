@@ -1,8 +1,8 @@
 ROOT := $(HOME)/bots
 SLN  := $(ROOT)/Bots.sln
 
-.PHONY: help build clean run-echo run-run run-claude \
-        docker-echo docker-run docker-claude docker-all \
+.PHONY: help build clean run-hama run-echo run-claude \
+        docker-hama docker-echo docker-claude docker-all \
         up down logs ps
 
 help:
@@ -10,11 +10,11 @@ help:
 	@echo "  F# bots (.NET 10)"
 	@echo "  ─────────────────"
 	@echo "  make build          build all projects"
+	@echo "  make run-hama       run hama bot (foreground)"
 	@echo "  make run-echo       run echo bot (foreground)"
-	@echo "  make run-run        run run bot (foreground)"
 	@echo "  make run-claude     run claude bot (foreground)"
+	@echo "  make docker-hama    build hama bot Docker image"
 	@echo "  make docker-echo    build echo bot Docker image"
-	@echo "  make docker-run     build run bot Docker image"
 	@echo "  make docker-claude  build claude bot Docker image"
 	@echo "  make docker-all     build all Docker images"
 	@echo "  make clean          clean build outputs"
@@ -34,25 +34,25 @@ help:
 build:
 	dotnet build $(SLN)
 
-run-echo:
+run-hama:
 	dotnet run --project $(ROOT)/src/Bot.Hama/
 
-run-run:
-	dotnet run --project $(ROOT)/src/Bot.Third/
+run-echo:
+	dotnet run --project $(ROOT)/src/Bot.Echo/
 
 run-claude:
 	dotnet run --project $(ROOT)/src/Bot.Claude/
 
-docker-echo:
+docker-hama:
 	docker build -f $(ROOT)/src/Bot.Hama/Dockerfile -t bot-hama $(ROOT)
 
-docker-run:
-	docker build -f $(ROOT)/src/Bot.Third/Dockerfile -t bot-third $(ROOT)
+docker-echo:
+	docker build -f $(ROOT)/src/Bot.Echo/Dockerfile -t bot-echo $(ROOT)
 
 docker-claude:
 	docker build -f $(ROOT)/src/Bot.Claude/Dockerfile -t bot-claude $(ROOT)
 
-docker-all: docker-echo docker-run docker-claude
+docker-all: docker-hama docker-echo docker-claude
 
 clean:
 	dotnet clean $(SLN) -v q

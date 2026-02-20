@@ -1,6 +1,6 @@
 # Credential files — never commit these
 .env.hama
-.env.third
+.env.echo
 .env.claude
 python/hama/.env
 python/claude/.env

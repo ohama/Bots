@@ -111,7 +111,7 @@ claude
 ```bash
 # 템플릿에서 복사
 cp .env.hama.example .env.hama
-cp .env.third.example .env.third
+cp .env.echo.example .env.echo
 cp .env.claude.example .env.claude
 ```
 
@@ -154,7 +154,7 @@ make build
 
 ```bash
 # Echo 봇 실행 (Ctrl+C로 종료)
-make run-echo
+make run-hama
 ```
 
 Slack에서 해당 봇을 채널에 초대하고 `@봇이름 hello`를 보내면 `echo: hello`로 답장이 온다.

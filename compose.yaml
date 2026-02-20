@@ -9,13 +9,13 @@ services:
     stop_grace_period: 15s
     env_file: .env.hama
 
-  bot-third:
+  bot-echo:
     build:
       context: .
-      dockerfile: src/Bot.Third/Dockerfile
+      dockerfile: src/Bot.Echo/Dockerfile
     restart: unless-stopped
     stop_grace_period: 15s
-    env_file: .env.third
+    env_file: .env.echo
 
   bot-claude:
     build:

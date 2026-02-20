@@ -14,7 +14,7 @@
 
 ```bash
 cp .env.hama.example .env.hama
-cp .env.third.example .env.third
+cp .env.echo.example .env.echo
 cp .env.claude.example .env.claude
 ```
 
@@ -41,7 +41,7 @@ docker compose ps
 ```
 NAME         SERVICE      STATUS
 bot-hama     bot-hama     running
-bot-third    bot-third    running
+bot-echo    bot-echo    running
 bot-claude   bot-claude   running
 ```
 
@@ -95,7 +95,7 @@ services:
     stop_grace_period: 15s       # WebSocket close 대기 시간
     env_file: .env.hama          # 봇별 환경 변수
 
-  bot-third:
+  bot-echo:
     # ... (동일 패턴)
 
   bot-claude:
@@ -131,8 +131,8 @@ volumes:
 개별 이미지만 빌드할 때:
 
 ```bash
-make docker-echo     # bot-hama 이미지
-make docker-run      # bot-third 이미지
+make docker-hama     # bot-hama 이미지
+make docker-echo     # bot-echo 이미지
 make docker-claude   # bot-claude 이미지
 make docker-all      # 전체
 ```
@@ -162,8 +162,8 @@ export SLACK_BOT_TOKEN=xoxb-...
 export SLACK_APP_TOKEN=xapp-...
 
 # 봇 실행 (Ctrl+C로 종료)
+make run-hama
 make run-echo
-make run-run
 make run-claude
 ```
 
@@ -228,13 +228,13 @@ make build           # dotnet build Bots.sln
 make clean           # 빌드 산출물 삭제
 
 # 로컬 실행
+make run-hama        # Hama 봇 (foreground)
 make run-echo        # Echo 봇 (foreground)
-make run-run         # Run 봇 (foreground)
 make run-claude      # Claude 봇 (foreground)
 
 # Docker 이미지
+make docker-hama     # Hama 봇 이미지 빌드
 make docker-echo     # Echo 봇 이미지 빌드
-make docker-run      # Run 봇 이미지 빌드
 make docker-claude   # Claude 봇 이미지 빌드
 make docker-all      # 전체 이미지 빌드
 

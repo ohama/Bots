@@ -10,7 +10,7 @@
 
 모든 봇은 `@봇이름 메시지` 형태로 호출한다. 답변은 항상 스레드로 온다.
 
-## Echo Bot (Bot.Hama)
+## Echo Bot (Bot.Echo)
 
 @mention한 텍스트를 그대로 에코한다.
 
@@ -30,7 +30,7 @@
 - 원본 메시지의 스레드에 `echo: <텍스트>` 답장
 - 스레드 안에서 멘션하면 같은 스레드에 답장
 
-## Run Bot (Bot.Third)
+## Run Bot (Bot.Hama)
 
 화이트리스트에 등록된 시스템 명령어를 실행하고 결과를 반환한다.
 
@@ -53,8 +53,8 @@
 → 10:23  up 5 days, 3:42, 1 user, load averages: 1.23 0.98 0.87
 
 @run-bot run ls
-→ Bot.Third.dll
-  Bot.Third.deps.json
+→ Bot.Hama.dll
+  Bot.Hama.deps.json
   ...
 ```
 

@@ -6,8 +6,8 @@ Three Slack bots on F# / .NET 10, implementing Socket Mode from scratch.
 
 | Bot | Project | What it does |
 |-----|---------|-------------|
-| Echo | `Bot.Hama` | Echoes @mention text back in-thread |
-| Run | `Bot.Third` | Executes whitelisted shell commands (pwd, ls, uptime, whoami) |
+| Echo | `Bot.Echo` | Echoes @mention text back in-thread |
+| Run | `Bot.Hama` | Executes whitelisted shell commands (pwd, ls, uptime, whoami) |
 | Claude | `Bot.Claude` | Invokes Claude CLI with per-thread session continuity |
 
 ## Prerequisites
@@ -23,7 +23,7 @@ Three Slack bots on F# / .NET 10, implementing Socket Mode from scratch.
 ```bash
 # 1. Create env files from templates
 cp .env.hama.example .env.hama
-cp .env.third.example .env.third
+cp .env.echo.example .env.echo
 cp .env.claude.example .env.claude
 
 # 2. Fill in your Slack tokens in each .env file
@@ -45,13 +45,13 @@ docker compose down
 make build
 
 # Run a bot (foreground, requires env vars exported)
+make run-hama
 make run-echo
-make run-run
 make run-claude
 
 # Build Docker images individually
+make docker-hama
 make docker-echo
-make docker-run
 make docker-claude
 make docker-all
 ```
@@ -81,8 +81,8 @@ See `.env.*.example` files for full templates.
 ```
 src/
   Slack.Common/     Shared library: Socket Mode, types, API
-  Bot.Hama/         Echo bot
-  Bot.Third/        Run bot (whitelisted commands)
+  Bot.Hama/         Run bot (whitelisted commands)
+  Bot.Echo/         Echo bot
   Bot.Claude/       Claude bot (CLI subprocess + session state)
 ```
 

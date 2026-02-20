@@ -30,7 +30,7 @@ dotnet build Bots.sln
 
 ```bash
 dotnet build src/Bot.Hama/
-dotnet build src/Bot.Third/
+dotnet build src/Bot.Echo/
 dotnet build src/Bot.Claude/
 ```
 
@@ -46,7 +46,7 @@ dotnet build Bots.sln -c Release
 
 ```bash
 dotnet publish src/Bot.Hama/ -c Release -o publish/Bot.Hama
-dotnet publish src/Bot.Third/ -c Release -o publish/Bot.Third
+dotnet publish src/Bot.Echo/ -c Release -o publish/Bot.Echo
 dotnet publish src/Bot.Claude/ -c Release -o publish/Bot.Claude
 ```
 
@@ -73,10 +73,10 @@ Bots.sln
 src/
   Slack.Common/          ← 공유 라이브러리 (Types, Config, Api, SocketEngine)
     Slack.Common.fsproj
-  Bot.Hama/              ← Echo 봇 (Slack.Common 참조)
+  Bot.Hama/              ← Run 봇 (Slack.Common 참조)
     Bot.Hama.fsproj
-  Bot.Third/             ← Run 봇 (Slack.Common 참조)
-    Bot.Third.fsproj
+  Bot.Echo/             ← Echo 봇 (Slack.Common 참조)
+    Bot.Echo.fsproj
   Bot.Claude/            ← Claude 봇 (Slack.Common 참조)
     Bot.Claude.fsproj
 ```
