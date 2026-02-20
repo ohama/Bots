@@ -9,12 +9,12 @@ See: .planning/PROJECT.md (updated 2026-02-20)
 
 ## Current Position
 
-Phase: 2 of 5 (Echo Bot)
-Plan: 2 of 2 in phase 2 (Phase complete)
-Status: Phase complete
-Last activity: 2026-02-20 — Completed 02-02-PLAN.md (Bot.Hama Dockerfile — containerized)
+Phase: 3 of 5 (Run Bot)
+Plan: 1 of 2 in phase 3 (In progress)
+Status: In progress
+Last activity: 2026-02-20 — Completed 03-01-PLAN.md (Bot.Third run handler — whitelist dispatch + subprocess execution)
 
-Progress: [██████░░░░] 38% (6/16 plans complete — 4+2+2+4+4=16 total)
+Progress: [███████░░░] 44% (7/16 plans complete — 4+2+2+4+4=16 total)
 
 ## Performance Metrics
 
@@ -29,6 +29,7 @@ Progress: [██████░░░░] 38% (6/16 plans complete — 4+2+2+4+
 |-------|-------|-------|----------|
 | 1. Shared Library | 4/4 DONE | 7 min | 1.75 min |
 | 2. Echo Bot | 2/2 DONE | 2 min | 1 min |
+| 3. Run Bot | 1/2 | 2 min | 2 min |
 
 **Recent Trend:**
 - Last 5 plans: 1 min, 1 min, 1 min, 3 min, 1 min
@@ -59,6 +60,10 @@ Recent decisions affecting current work:
 - [02-01]: OtherEvent matched explicitly (not wildcard) — establishes pattern for all bot handlers
 - [02-02]: runtime:10.0-alpine (not aspnet:) — console bots have no ASP.NET dependency; smaller image
 - [02-02]: Build context is repo root — required for COPY Bots.sln and ProjectReference resolution across src/
+- [03-01]: ReadToEndAsync() before WaitForExitAsync() — reversal causes deadlock when stdout buffer fills
+- [03-01]: UseShellExecute <- false required explicitly even on Linux — needed for RedirectStandardOutput
+- [03-01]: dispatchCommand extracted as separate Task<string> helper — task {} CE cannot have let! in only one if/else branch
+- [03-01]: Whitelist as Map<string,string> (keyword -> executable) — type-safe dispatch, allows name flexibility
 
 ### Pending Todos
 
@@ -84,6 +89,6 @@ Build: `dotnet build Bots.sln` — 0 warnings, 0 errors
 
 ## Session Continuity
 
-Last session: 2026-02-20T02:11:44Z
-Stopped at: Completed 02-02-PLAN.md — Bot.Hama Dockerfile (phase 2 complete)
+Last session: 2026-02-20T02:13:15Z
+Stopped at: Completed 03-01-PLAN.md — Bot.Third run handler (phase 3 in progress, 1/2 done)
 Resume file: None
