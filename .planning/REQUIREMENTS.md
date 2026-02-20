@@ -25,8 +25,8 @@
 
 ### Echo Bot
 
-- [ ] **ECHO-01**: @mention 수신 시 메시지 에코 (스레드 답장)
-- [ ] **ECHO-02**: 독립 실행 파일로 빌드 및 실행
+- [x] **ECHO-01**: @mention 수신 시 메시지 에코 (스레드 답장)
+- [x] **ECHO-02**: 독립 실행 파일로 빌드 및 실행
 
 ### Run Bot
 
@@ -90,8 +90,8 @@
 | SLIB-02 | Phase 1 | Complete |
 | SLIB-03 | Phase 1 | Complete |
 | SLIB-04 | Phase 1 | Complete |
-| ECHO-01 | Phase 2 | Pending |
-| ECHO-02 | Phase 2 | Pending |
+| ECHO-01 | Phase 2 | Complete |
+| ECHO-02 | Phase 2 | Complete |
 | RUN-01 | Phase 3 | Pending |
 | RUN-02 | Phase 3 | Pending |
 | RUN-03 | Phase 3 | Pending |
@@ -117,4 +117,4 @@
 
 ---
 *Requirements defined: 2026-02-20*
-*Last updated: 2026-02-20 — Phase 1 requirements (12/31) marked Complete*
+*Last updated: 2026-02-20 — Phase 2 requirements (14/31) marked Complete*
