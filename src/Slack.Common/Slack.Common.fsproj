@@ -6,6 +6,7 @@
     <AssemblyName>Slack.Common</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="Config.fs" />
     <Compile Include="Library.fs" />
   </ItemGroup>
 </Project>
