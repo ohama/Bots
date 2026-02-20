@@ -10,9 +10,9 @@ See: .planning/PROJECT.md (updated 2026-02-20)
 ## Current Position
 
 Phase: 4 of 5 (Claude Bot)
-Plan: 3 of 4 in phase 4 (In progress)
-Status: In progress
-Last activity: 2026-02-20 — Completed 04-03-PLAN.md (Program.fs — claudeHandler, /cd, /pwd, Claude CLI, session guard)
+Plan: 4 of 4 in phase 4 (At checkpoint — awaiting human-verify)
+Status: At checkpoint (04-04 Task 1 done, paused at Task 2 human-verify)
+Last activity: 2026-02-20 — 04-04 Task 1 complete: Dockerfile created, docker build exits 0, smoke test confirms Config.load() env var error
 
 Progress: [██████████░] 69% (11/16 plans complete — 4+2+2+4+4=16 total)
 
@@ -110,8 +110,14 @@ Build: `dotnet build Bots.sln` — 0 warnings, 0 errors
 | SessionState.fs | uuid5, sessionId, ClaudeState record, create(), tryAcquireSession, releaseSession |
 | Program.fs | claudeHandler (/cd, /pwd, Claude CLI, session guard, truncation), main entry point |
 
+## Bot.Claude — Plan 04 State
+
+`Dockerfile` created at `src/Bot.Claude/Dockerfile`. Image builds successfully (docker build exits 0). Smoke test: `Config.load()` throws `InvalidOperationException: Required environment variable not set: SLACK_BOT_TOKEN` as expected.
+
+Paused at Task 2 (checkpoint:human-verify) — full integration test required.
+
 ## Session Continuity
 
-Last session: 2026-02-20T04:00:00Z
-Stopped at: Completed 04-03-PLAN.md — Program.fs claudeHandler (phase 4 in progress, 3/4 done)
+Last session: 2026-02-20T04:05:00Z
+Stopped at: 04-04 Task 1 committed (87577fe) — paused at checkpoint:human-verify (Task 2)
 Resume file: None
