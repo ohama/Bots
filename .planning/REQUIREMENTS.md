@@ -37,15 +37,15 @@
 
 ### Claude Bot
 
-- [ ] **CLDE-01**: Claude CLI subprocess 호출 (-p 플래그, --session-id)
-- [ ] **CLDE-02**: 스레드별 세션 ID 생성 (UUID5 기반)
-- [ ] **CLDE-03**: /cd 명령으로 스레드별 작업 디렉토리 변경
-- [ ] **CLDE-04**: /pwd 명령으로 현재 작업 디렉토리 표시
-- [ ] **CLDE-05**: 스레드별 동시 실행 방지 (ConcurrentDictionary 세션 가드)
-- [ ] **CLDE-06**: Claude CLI 타임아웃 처리 (기본 120초)
-- [ ] **CLDE-07**: 응답 길이 제한 (기본 3500자, truncation)
-- [ ] **CLDE-08**: stdout/stderr 동시 읽기 (파이프 버퍼 교착 방지)
-- [ ] **CLDE-09**: 독립 실행 파일로 빌드 및 실행
+- [x] **CLDE-01**: Claude CLI subprocess 호출 (-p 플래그, --session-id)
+- [x] **CLDE-02**: 스레드별 세션 ID 생성 (UUID5 기반)
+- [x] **CLDE-03**: /cd 명령으로 스레드별 작업 디렉토리 변경
+- [x] **CLDE-04**: /pwd 명령으로 현재 작업 디렉토리 표시
+- [x] **CLDE-05**: 스레드별 동시 실행 방지 (ConcurrentDictionary 세션 가드)
+- [x] **CLDE-06**: Claude CLI 타임아웃 처리 (기본 120초)
+- [x] **CLDE-07**: 응답 길이 제한 (기본 3500자, truncation)
+- [x] **CLDE-08**: stdout/stderr 동시 읽기 (파이프 버퍼 교착 방지)
+- [x] **CLDE-09**: 독립 실행 파일로 빌드 및 실행
 
 ### Infrastructure
 
@@ -96,15 +96,15 @@
 | RUN-02 | Phase 3 | Complete |
 | RUN-03 | Phase 3 | Complete |
 | RUN-04 | Phase 3 | Complete |
-| CLDE-01 | Phase 4 | Pending |
-| CLDE-02 | Phase 4 | Pending |
-| CLDE-03 | Phase 4 | Pending |
-| CLDE-04 | Phase 4 | Pending |
-| CLDE-05 | Phase 4 | Pending |
-| CLDE-06 | Phase 4 | Pending |
-| CLDE-07 | Phase 4 | Pending |
-| CLDE-08 | Phase 4 | Pending |
-| CLDE-09 | Phase 4 | Pending |
+| CLDE-01 | Phase 4 | Complete |
+| CLDE-02 | Phase 4 | Complete |
+| CLDE-03 | Phase 4 | Complete |
+| CLDE-04 | Phase 4 | Complete |
+| CLDE-05 | Phase 4 | Complete |
+| CLDE-06 | Phase 4 | Complete |
+| CLDE-07 | Phase 4 | Complete |
+| CLDE-08 | Phase 4 | Complete |
+| CLDE-09 | Phase 4 | Complete |
 | INFR-01 | Phase 5 | Pending |
 | INFR-02 | Phase 5 | Pending |
 | INFR-03 | Phase 5 | Pending |
@@ -117,4 +117,4 @@
 
 ---
 *Requirements defined: 2026-02-20*
-*Last updated: 2026-02-20 — Phase 3 requirements (18/31) marked Complete*
+*Last updated: 2026-02-20 — Phase 4 requirements (27/31) marked Complete*

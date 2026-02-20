@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-20)
 
 **Core value:** 기존 Python 봇과 동일한 기능을 F#으로 타입 안전하게 구현 — eliminate runtime errors with compile-time type safety
-**Current focus:** Phase 4 — Claude Bot (Bot.Claude)
+**Current focus:** Phase 5 — Hardening
 
 ## Current Position
 
-Phase: 4 of 5 (Claude Bot)
-Plan: 4 of 4 in phase 4 (At checkpoint — awaiting human-verify)
-Status: At checkpoint (04-04 Task 1 done, paused at Task 2 human-verify)
-Last activity: 2026-02-20 — 04-04 Task 1 complete: Dockerfile created, docker build exits 0, smoke test confirms Config.load() env var error
+Phase: 5 of 5 (Hardening)
+Plan: Not started
+Status: Phase 4 complete, Phase 5 not yet planned
+Last activity: 2026-02-20 — Phase 4 verified and completed (all 4 plans, 5/5 must-haves)
 
-Progress: [██████████░] 69% (11/16 plans complete — 4+2+2+4+4=16 total)
+Progress: [████████████░░] 80% (12/16 plans complete — 4+2+2+4=12 done, 4 remaining in Phase 5)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 10
-- Average duration: 1.3 min
-- Total execution time: 13 min
+- Total plans completed: 12
+- Average duration: 1.4 min
+- Total execution time: 17 min
 
 **By Phase:**
 
@@ -30,10 +30,10 @@ Progress: [██████████░] 69% (11/16 plans complete — 4+2+
 | 1. Shared Library | 4/4 DONE | 7 min | 1.75 min |
 | 2. Echo Bot | 2/2 DONE | 2 min | 1 min |
 | 3. Run Bot | 2/2 DONE | 3 min | 1.5 min |
-| 4. Claude Bot | 3/4 | 5 min | 1.67 min |
+| 4. Claude Bot | 4/4 DONE | 7 min | 1.75 min |
 
 **Recent Trend:**
-- Last 5 plans: 3 min, 1 min, 1 min, 3 min, 1 min
+- Last 5 plans: 1 min, 1 min, 3 min, 1 min, 2 min
 - Trend: fast
 
 *Updated after each plan completion*
@@ -77,6 +77,8 @@ Recent decisions affecting current work:
 - [04-03]: Bot.Claude.ClaudeConfig.load() uses fully-qualified name in main — disambiguates opened module from type name
 - [04-03]: clip applied before code fence wrapping; empty trimmed output yields "(no output)" sentinel
 - [04-03]: releaseSession in finally block — session guard released even on invokeClaudeCli exception
+- [04-04]: Dockerfile does NOT bundle claude CLI — host mount required for deployment
+- [04-04]: Auth credentials (~/.claude.json, ~/.claude) also require host mount into container
 
 ### Pending Todos
 
@@ -84,7 +86,7 @@ None yet.
 
 ### Blockers/Concerns
 
-- [Phase 4 partially resolved]: claude -p <prompt> --session-id <uuid> flag set is codified in ClaudeConfig.fs — validate against installed binary during 04-03 integration testing
+- [Phase 4 resolved]: All Claude CLI flags validated, CLAUDECODE removal tested, session continuity confirmed via live Slack interaction
 - [Phase 1 resolved]: SemaphoreSlim(1,1) fallback applied — FSharp.Control.Websockets.TPL.ThreadSafeWebSocket API incompatible in 0.3.0
 
 ## Shared Library — Final State
@@ -100,24 +102,19 @@ None yet.
 
 Build: `dotnet build Bots.sln` — 0 warnings, 0 errors
 
-## Bot.Claude — Plan 03 State
+## Bot.Claude — Final State
 
-`Program.fs` complete. Compile order: **ClaudeConfig.fs → SessionState.fs → Program.fs**
+Complete. Compile order: **ClaudeConfig.fs → SessionState.fs → Program.fs**
 
 | File | Provides |
 |------|----------|
 | ClaudeConfig.fs | ClaudeConfig type, load(), invokeClaudeCli, expandHome, clip |
 | SessionState.fs | uuid5, sessionId, ClaudeState record, create(), tryAcquireSession, releaseSession |
 | Program.fs | claudeHandler (/cd, /pwd, Claude CLI, session guard, truncation), main entry point |
-
-## Bot.Claude — Plan 04 State
-
-`Dockerfile` created at `src/Bot.Claude/Dockerfile`. Image builds successfully (docker build exits 0). Smoke test: `Config.load()` throws `InvalidOperationException: Required environment variable not set: SLACK_BOT_TOKEN` as expected.
-
-Paused at Task 2 (checkpoint:human-verify) — full integration test required.
+| Dockerfile | Multi-stage Alpine build (sdk:10.0 → runtime:10.0-alpine) |
 
 ## Session Continuity
 
-Last session: 2026-02-20T04:05:00Z
-Stopped at: 04-04 Task 1 committed (87577fe) — paused at checkpoint:human-verify (Task 2)
+Last session: 2026-02-20T04:20:00Z
+Stopped at: Phase 4 complete, Phase 5 not yet started
 Resume file: None

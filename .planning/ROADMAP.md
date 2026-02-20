@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Shared Library** - Build Slack.Common — the Socket Mode protocol foundation all bots depend on
 - [x] **Phase 2: Echo Bot** - Validate the protocol end-to-end with the simplest possible handler
 - [x] **Phase 3: Run Bot** - Add whitelisted command execution with subprocess and output truncation
-- [ ] **Phase 4: Claude Bot** - Add Claude CLI subprocess, per-thread session state, and long-running handler support
+- [x] **Phase 4: Claude Bot** - Add Claude CLI subprocess, per-thread session state, and long-running handler support
 - [ ] **Phase 5: Hardening** - Production readiness: Docker Compose, graceful shutdown, structured logging, retry deduplication
 
 ## Phase Details
@@ -80,10 +80,10 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 04-01-PLAN.md — ClaudeConfig + invokeClaudeCli: env-var config, subprocess with CLAUDECODE removal, concurrent I/O, CancellationTokenSource timeout
-- [ ] 04-02-PLAN.md — SessionState: UUID5 session IDs, ClaudeState record, ConcurrentDictionary session guard
-- [ ] 04-03-PLAN.md — Program.fs: claudeHandler with /cd, /pwd, Claude invocation, session guard, clip, main entry point
-- [ ] 04-04-PLAN.md — Dockerfile and integration validation: Docker build, live Slack interaction, end-to-end test
+- [x] 04-01-PLAN.md — ClaudeConfig + invokeClaudeCli: env-var config, subprocess with CLAUDECODE removal, concurrent I/O, CancellationTokenSource timeout
+- [x] 04-02-PLAN.md — SessionState: UUID5 session IDs, ClaudeState record, ConcurrentDictionary session guard
+- [x] 04-03-PLAN.md — Program.fs: claudeHandler with /cd, /pwd, Claude invocation, session guard, clip, main entry point
+- [x] 04-04-PLAN.md — Dockerfile and integration validation: Docker build, live Slack interaction, end-to-end test
 
 ### Phase 5: Hardening
 **Goal**: All three bots run reliably under Docker Compose, shut down cleanly on SIGTERM, deduplicate Slack retry events, and emit structured operational logs — production-ready.
@@ -112,5 +112,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 1. Shared Library | 4/4 | Complete ✓ | 2026-02-20 |
 | 2. Echo Bot | 2/2 | Complete ✓ | 2026-02-20 |
 | 3. Run Bot | 2/2 | Complete ✓ | 2026-02-20 |
-| 4. Claude Bot | 0/4 | Not started | - |
+| 4. Claude Bot | 4/4 | Complete ✓ | 2026-02-20 |
 | 5. Hardening | 0/4 | Not started | - |
