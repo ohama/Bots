@@ -78,43 +78,43 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| SOCK-01 | — | Pending |
-| SOCK-02 | — | Pending |
-| SOCK-03 | — | Pending |
-| SOCK-04 | — | Pending |
-| SOCK-05 | — | Pending |
-| SOCK-06 | — | Pending |
-| SOCK-07 | — | Pending |
-| SOCK-08 | — | Pending |
-| SLIB-01 | — | Pending |
-| SLIB-02 | — | Pending |
-| SLIB-03 | — | Pending |
-| SLIB-04 | — | Pending |
-| ECHO-01 | — | Pending |
-| ECHO-02 | — | Pending |
-| RUN-01 | — | Pending |
-| RUN-02 | — | Pending |
-| RUN-03 | — | Pending |
-| RUN-04 | — | Pending |
-| CLDE-01 | — | Pending |
-| CLDE-02 | — | Pending |
-| CLDE-03 | — | Pending |
-| CLDE-04 | — | Pending |
-| CLDE-05 | — | Pending |
-| CLDE-06 | — | Pending |
-| CLDE-07 | — | Pending |
-| CLDE-08 | — | Pending |
-| CLDE-09 | — | Pending |
-| INFR-01 | — | Pending |
-| INFR-02 | — | Pending |
-| INFR-03 | — | Pending |
-| INFR-04 | — | Pending |
+| SOCK-01 | Phase 1 | Pending |
+| SOCK-02 | Phase 1 | Pending |
+| SOCK-03 | Phase 1 | Pending |
+| SOCK-04 | Phase 1 | Pending |
+| SOCK-05 | Phase 1 | Pending |
+| SOCK-06 | Phase 1 | Pending |
+| SOCK-07 | Phase 1 | Pending |
+| SOCK-08 | Phase 1 | Pending |
+| SLIB-01 | Phase 1 | Pending |
+| SLIB-02 | Phase 1 | Pending |
+| SLIB-03 | Phase 1 | Pending |
+| SLIB-04 | Phase 1 | Pending |
+| ECHO-01 | Phase 2 | Pending |
+| ECHO-02 | Phase 2 | Pending |
+| RUN-01 | Phase 3 | Pending |
+| RUN-02 | Phase 3 | Pending |
+| RUN-03 | Phase 3 | Pending |
+| RUN-04 | Phase 3 | Pending |
+| CLDE-01 | Phase 4 | Pending |
+| CLDE-02 | Phase 4 | Pending |
+| CLDE-03 | Phase 4 | Pending |
+| CLDE-04 | Phase 4 | Pending |
+| CLDE-05 | Phase 4 | Pending |
+| CLDE-06 | Phase 4 | Pending |
+| CLDE-07 | Phase 4 | Pending |
+| CLDE-08 | Phase 4 | Pending |
+| CLDE-09 | Phase 4 | Pending |
+| INFR-01 | Phase 5 | Pending |
+| INFR-02 | Phase 5 | Pending |
+| INFR-03 | Phase 5 | Pending |
+| INFR-04 | Phase 5 | Pending |
 
 **Coverage:**
 - v1 requirements: 31 total
-- Mapped to phases: 0
-- Unmapped: 31 ⚠️
+- Mapped to phases: 31
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-20*
-*Last updated: 2026-02-20 after initial definition*
+*Last updated: 2026-02-20 after roadmap creation — all 31 requirements mapped*
