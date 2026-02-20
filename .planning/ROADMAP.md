@@ -30,13 +30,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Any incoming envelope is acknowledged within 3 seconds (before any handler logic runs), preventing Slack retries
   4. When Slack sends a disconnect message, the library obtains a new WebSocket URL and reconnects automatically without crashing
   5. All Slack message variants (hello, events_api, disconnect) are modeled as F# discriminated unions and the WebSocket send path is serialized so concurrent sends never raise InvalidOperationException
-**Plans**: TBD
+**Plans**: 4 plans
 
 Plans:
-- [ ] 01-01: Solution scaffold — Bots.sln + Slack.Common library project + three empty console app stubs
-- [ ] 01-02: Types and config — discriminated unions for Slack messages, env-var config loader
-- [ ] 01-03: API layer — HttpClient-based apps.connections.open and chat.postMessage
-- [ ] 01-04: Socket Mode engine — WebSocket connection, receive loop, ACK dispatch, reconnect
+- [ ] 01-01-PLAN.md — Solution scaffold: Bots.sln + Slack.Common library + three empty console app stubs
+- [ ] 01-02-PLAN.md — Types and config: SlackEnvelope DU, parseEnvelope, Config.load()
+- [ ] 01-03-PLAN.md — API layer: openConnection (apps.connections.open) and postMessage (chat.postMessage)
+- [ ] 01-04-PLAN.md — Socket Mode engine: WebSocket receive loop, ACK dispatch, retry suppression, reconnect
 
 ### Phase 2: Echo Bot
 **Goal**: The echo bot is deployable and correctly replies in-thread to every @mention, validating the full Socket Mode protocol path from event receipt through handler to chat.postMessage.
@@ -109,7 +109,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Shared Library | 0/4 | Not started | - |
+| 1. Shared Library | 0/4 | Planned | - |
 | 2. Echo Bot | 0/2 | Not started | - |
 | 3. Run Bot | 0/2 | Not started | - |
 | 4. Claude Bot | 0/4 | Not started | - |
