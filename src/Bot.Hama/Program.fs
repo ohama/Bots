@@ -2,6 +2,7 @@ module Bot.Hama.Program
 
 open System
 open System.Net.Http
+open System.Runtime.InteropServices
 open System.Text.RegularExpressions
 open System.Threading
 open System.Threading.Tasks
@@ -28,6 +29,12 @@ let main _ =
     use http = new HttpClient()
     use cts = new CancellationTokenSource()
     Console.CancelKeyPress.Add(fun args -> args.Cancel <- true; cts.Cancel())
+    use _sigterm =
+        PosixSignalRegistration.Create(
+            PosixSignal.SIGTERM,
+            fun ctx ->
+                ctx.Cancel <- true   // suppress OS default immediate kill
+                cts.Cancel())        // triggers CancellationToken → SocketEngine exits
     printfn "[Bot.Hama] Starting echo bot..."
     SocketEngine.runAsync http config (echoHandler http config) cts.Token |> _.Wait()
     0
