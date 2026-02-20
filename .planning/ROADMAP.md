@@ -13,7 +13,7 @@ Port three Python Slack bots (echo, run, claude) to F# on .NET 10, implementing 
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Shared Library** - Build Slack.Common — the Socket Mode protocol foundation all bots depend on
-- [ ] **Phase 2: Echo Bot** - Validate the protocol end-to-end with the simplest possible handler
+- [x] **Phase 2: Echo Bot** - Validate the protocol end-to-end with the simplest possible handler
 - [ ] **Phase 3: Run Bot** - Add whitelisted command execution with subprocess and output truncation
 - [ ] **Phase 4: Claude Bot** - Add Claude CLI subprocess, per-thread session state, and long-running handler support
 - [ ] **Phase 5: Hardening** - Production readiness: Docker Compose, graceful shutdown, structured logging, retry deduplication
@@ -50,7 +50,7 @@ Plans:
 
 Plans:
 - [x] 02-01-PLAN.md — Echo handler and Program.fs: wire Slack.Common to a handler that echoes the mention text back in-thread
-- [ ] 02-02-PLAN.md — Echo bot Dockerfile: multi-stage Alpine build and smoke test
+- [x] 02-02-PLAN.md — Echo bot Dockerfile: multi-stage Alpine build and smoke test
 
 ### Phase 3: Run Bot
 **Goal**: The run bot executes whitelisted shell commands on demand and returns output to the requesting Slack thread, rejecting any command not on the whitelist.
@@ -110,7 +110,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Shared Library | 4/4 | Complete ✓ | 2026-02-20 |
-| 2. Echo Bot | 1/2 | In progress | - |
+| 2. Echo Bot | 2/2 | Complete ✓ | 2026-02-20 |
 | 3. Run Bot | 0/2 | Not started | - |
 | 4. Claude Bot | 0/4 | Not started | - |
 | 5. Hardening | 0/4 | Not started | - |
