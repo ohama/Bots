@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-20)
 ## Current Position
 
 Phase: 5 of 5 (Hardening)
-Plan: 2 of 4 in phase (05-02 complete)
+Plan: 2 of 4 in phase (05-01 and 05-02 complete)
 Status: In progress
-Last activity: 2026-02-20 — Completed 05-02-PLAN.md (Docker Compose orchestration)
+Last activity: 2026-02-20 — Completed 05-01-PLAN.md (SIGTERM graceful shutdown + structured logging)
 
-Progress: [█████████████░] 81% (13/16 plans complete — 4+2+2+4+1=13 done, 3 remaining in Phase 5)
+Progress: [█████████████░] 88% (14/16 plans complete — 4+2+2+4+2=14 done, 2 remaining in Phase 5)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 12
+- Total plans completed: 14
 - Average duration: 1.4 min
-- Total execution time: 17 min
+- Total execution time: ~20 min
 
 **By Phase:**
 
@@ -36,7 +36,7 @@ Progress: [█████████████░] 81% (13/16 plans complete
 - Last 5 plans: 1 min, 1 min, 3 min, 1 min, 2 min
 - Trend: fast
 
-| 5. Hardening | 2/4 (in progress) | ~1 min | ~1 min |
+| 5. Hardening | 2/4 (in progress) | ~3 min | ~1.5 min |
 
 *Updated after each plan completion*
 
@@ -81,6 +81,10 @@ Recent decisions affecting current work:
 - [04-03]: releaseSession in finally block — session guard released even on invokeClaudeCli exception
 - [04-04]: Dockerfile does NOT bundle claude CLI — host mount required for deployment
 - [04-04]: Auth credentials (~/.claude.json, ~/.claude) also require host mount into container
+- [05-01]: CloseAsync placed inside outer while loop body (ws scope) in else branch — ws declared with use inside the loop, out of scope after loop exits
+- [05-01]: CancellationToken.None used for CloseAsync — using cancelled ct puts socket in Aborted state, producing close code 1006
+- [05-01]: ctx.Cancel <- true in SIGTERM handler — without it OS kills process immediately after handler returns
+- [05-01]: event=ack_sent log added after sendAck — all SocketEngine events now structured key=value format
 - [05-02]: env_file per service (not shared) — each bot has independent credentials matching separate Slack app registrations
 - [05-02]: bind mount for /Users/ohama/.local/bin/claude (read_only: true) — host claude binary not bundled in image
 - [05-02]: bind mount for /Users/ohama/.claude — claude CLI auth state must persist from host; no re-login in container
@@ -122,6 +126,6 @@ Complete. Compile order: **ClaudeConfig.fs → SessionState.fs → Program.fs**
 
 ## Session Continuity
 
-Last session: 2026-02-20T04:35:46Z
-Stopped at: Completed 05-02-PLAN.md (Docker Compose orchestration)
+Last session: 2026-02-20T04:36:00Z
+Stopped at: Completed 05-01-PLAN.md (SIGTERM graceful shutdown + structured logging)
 Resume file: None
