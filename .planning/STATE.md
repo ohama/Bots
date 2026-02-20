@@ -10,27 +10,27 @@ See: .planning/PROJECT.md (updated 2026-02-20)
 ## Current Position
 
 Phase: 1 of 5 (Shared Library)
-Plan: 2 of 4 in current phase
+Plan: 3 of 4 in current phase
 Status: In progress
-Last activity: 2026-02-20 — Completed 01-02-PLAN.md (Config.fs + Types.fs)
+Last activity: 2026-02-20 — Completed 01-03-PLAN.md (Api.fs — openConnection + postMessage)
 
-Progress: [██░░░░░░░░] 13% (2/16 plans complete — 4+2+2+4+4=16 total)
+Progress: [███░░░░░░░] 19% (3/16 plans complete — 4+2+2+4+4=16 total)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: 1.5 min
-- Total execution time: 3 min
+- Total plans completed: 3
+- Average duration: 1.3 min
+- Total execution time: 4 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1. Shared Library | 2/4 | 3 min | 1.5 min |
+| 1. Shared Library | 3/4 | 4 min | 1.3 min |
 
 **Recent Trend:**
-- Last 5 plans: 2 min, 1 min
+- Last 5 plans: 2 min, 1 min, 1 min
 - Trend: fast
 
 *Updated after each plan completion*
@@ -50,6 +50,9 @@ Recent decisions affecting current work:
 - [01-02]: `System.Text.Json.JsonDocument` used directly for envelope parsing — FSharp.SystemTextJson reserved for Api.fs (option field serialization)
 - [01-02]: `JsonElement.Clone()` required on payload element before JsonDocument disposal to avoid ObjectDisposedException
 - [01-02]: `parseEvent` separated from `parseEnvelope` so callers ACK before processing inner event (avoids blocking 3-second Slack deadline)
+- [01-03]: `openConnection` requires APP-level token (xapp-...) not bot token — bot token returns ok:false / invalid_auth
+- [01-03]: `thread_ts` field omitted entirely from JSON when None (not sent as null) — two separate anonymous records used
+- [01-03]: FSharp.SystemTextJson 1.4.36 added now for 01-04 compatibility; Api.fs itself uses System.Text.Json anonymous record serialization
 
 ### Pending Todos
 
@@ -62,6 +65,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-20T01:36:18Z
-Stopped at: Completed 01-02-PLAN.md — SlackConfig, SlackEnvelope DU, parseEnvelope, parseEvent in Slack.Common
+Last session: 2026-02-20T01:38:46Z
+Stopped at: Completed 01-03-PLAN.md — Api.fs with openConnection and postMessage, FSharp.SystemTextJson 1.4.36 added
 Resume file: None
