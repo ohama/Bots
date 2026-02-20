@@ -7,21 +7,21 @@
 
 ### Socket Mode Protocol
 
-- [ ] **SOCK-01**: apps.connections.open 호출로 WebSocket URL 획득
-- [ ] **SOCK-02**: WebSocket 연결 수립 및 hello 메시지 파싱/검증
-- [ ] **SOCK-03**: Envelope 수신 루프 — 이벤트 수신 후 3초 내 ACK 전송 (핸들러 실행 전)
-- [ ] **SOCK-04**: app_mention 이벤트 추출 및 봇 멘션 텍스트 제거
-- [ ] **SOCK-05**: chat.postMessage로 스레드 답장 (thread_ts 파라미터)
-- [ ] **SOCK-06**: Disconnect 메시지 감지 시 새 URL 획득 후 재연결
-- [ ] **SOCK-07**: retry_attempt > 0 이벤트 무시 (중복 실행 방지)
-- [ ] **SOCK-08**: WebSocket SendAsync 직렬화 (동시 전송 방지)
+- [x] **SOCK-01**: apps.connections.open 호출로 WebSocket URL 획득
+- [x] **SOCK-02**: WebSocket 연결 수립 및 hello 메시지 파싱/검증
+- [x] **SOCK-03**: Envelope 수신 루프 — 이벤트 수신 후 3초 내 ACK 전송 (핸들러 실행 전)
+- [x] **SOCK-04**: app_mention 이벤트 추출 및 봇 멘션 텍스트 제거
+- [x] **SOCK-05**: chat.postMessage로 스레드 답장 (thread_ts 파라미터)
+- [x] **SOCK-06**: Disconnect 메시지 감지 시 새 URL 획득 후 재연결
+- [x] **SOCK-07**: retry_attempt > 0 이벤트 무시 (중복 실행 방지)
+- [x] **SOCK-08**: WebSocket SendAsync 직렬화 (동시 전송 방지)
 
 ### Shared Library
 
-- [ ] **SLIB-01**: Slack 메시지 타입을 F# discriminated union으로 모델링
-- [ ] **SLIB-02**: 환경 변수 기반 설정 로딩 (SLACK_BOT_TOKEN, SLACK_APP_TOKEN 등)
-- [ ] **SLIB-03**: task {} 기반 비동기 패턴 (async {} 아닌 .NET interop용)
-- [ ] **SLIB-04**: Bots.sln 솔루션 — Slack.Common 라이브러리 + 3개 콘솔 앱 프로젝트 구조
+- [x] **SLIB-01**: Slack 메시지 타입을 F# discriminated union으로 모델링
+- [x] **SLIB-02**: 환경 변수 기반 설정 로딩 (SLACK_BOT_TOKEN, SLACK_APP_TOKEN 등)
+- [x] **SLIB-03**: task {} 기반 비동기 패턴 (async {} 아닌 .NET interop용)
+- [x] **SLIB-04**: Bots.sln 솔루션 — Slack.Common 라이브러리 + 3개 콘솔 앱 프로젝트 구조
 
 ### Echo Bot
 
@@ -78,18 +78,18 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| SOCK-01 | Phase 1 | Pending |
-| SOCK-02 | Phase 1 | Pending |
-| SOCK-03 | Phase 1 | Pending |
-| SOCK-04 | Phase 1 | Pending |
-| SOCK-05 | Phase 1 | Pending |
-| SOCK-06 | Phase 1 | Pending |
-| SOCK-07 | Phase 1 | Pending |
-| SOCK-08 | Phase 1 | Pending |
-| SLIB-01 | Phase 1 | Pending |
-| SLIB-02 | Phase 1 | Pending |
-| SLIB-03 | Phase 1 | Pending |
-| SLIB-04 | Phase 1 | Pending |
+| SOCK-01 | Phase 1 | Complete |
+| SOCK-02 | Phase 1 | Complete |
+| SOCK-03 | Phase 1 | Complete |
+| SOCK-04 | Phase 1 | Complete |
+| SOCK-05 | Phase 1 | Complete |
+| SOCK-06 | Phase 1 | Complete |
+| SOCK-07 | Phase 1 | Complete |
+| SOCK-08 | Phase 1 | Complete |
+| SLIB-01 | Phase 1 | Complete |
+| SLIB-02 | Phase 1 | Complete |
+| SLIB-03 | Phase 1 | Complete |
+| SLIB-04 | Phase 1 | Complete |
 | ECHO-01 | Phase 2 | Pending |
 | ECHO-02 | Phase 2 | Pending |
 | RUN-01 | Phase 3 | Pending |
@@ -117,4 +117,4 @@
 
 ---
 *Requirements defined: 2026-02-20*
-*Last updated: 2026-02-20 after roadmap creation — all 31 requirements mapped*
+*Last updated: 2026-02-20 — Phase 1 requirements (12/31) marked Complete*

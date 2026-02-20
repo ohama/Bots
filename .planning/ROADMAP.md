@@ -12,7 +12,7 @@ Port three Python Slack bots (echo, run, claude) to F# on .NET 10, implementing 
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Shared Library** - Build Slack.Common — the Socket Mode protocol foundation all bots depend on
+- [x] **Phase 1: Shared Library** - Build Slack.Common — the Socket Mode protocol foundation all bots depend on
 - [ ] **Phase 2: Echo Bot** - Validate the protocol end-to-end with the simplest possible handler
 - [ ] **Phase 3: Run Bot** - Add whitelisted command execution with subprocess and output truncation
 - [ ] **Phase 4: Claude Bot** - Add Claude CLI subprocess, per-thread session state, and long-running handler support
@@ -33,10 +33,10 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 4 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Solution scaffold: Bots.sln + Slack.Common library + three empty console app stubs
-- [ ] 01-02-PLAN.md — Types and config: SlackEnvelope DU, parseEnvelope, Config.load()
-- [ ] 01-03-PLAN.md — API layer: openConnection (apps.connections.open) and postMessage (chat.postMessage)
-- [ ] 01-04-PLAN.md — Socket Mode engine: WebSocket receive loop, ACK dispatch, retry suppression, reconnect
+- [x] 01-01-PLAN.md — Solution scaffold: Bots.sln + Slack.Common library + three empty console app stubs
+- [x] 01-02-PLAN.md — Types and config: SlackEnvelope DU, parseEnvelope, Config.load()
+- [x] 01-03-PLAN.md — API layer: openConnection (apps.connections.open) and postMessage (chat.postMessage)
+- [x] 01-04-PLAN.md — Socket Mode engine: WebSocket receive loop, ACK dispatch, retry suppression, reconnect
 
 ### Phase 2: Echo Bot
 **Goal**: The echo bot is deployable and correctly replies in-thread to every @mention, validating the full Socket Mode protocol path from event receipt through handler to chat.postMessage.
@@ -109,7 +109,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Shared Library | 0/4 | Planned | - |
+| 1. Shared Library | 4/4 | Complete ✓ | 2026-02-20 |
 | 2. Echo Bot | 0/2 | Not started | - |
 | 3. Run Bot | 0/2 | Not started | - |
 | 4. Claude Bot | 0/4 | Not started | - |
